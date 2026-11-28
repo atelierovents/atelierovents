@@ -221,19 +221,16 @@ collections:
     create: true
     slug: "{{slug}}"
     fields:
-      - { label: "Instrument", name: "title", widget: "string", hint: "Ex. : Saxophone alto" }
+      - label: "Instrument (nom, marque, référence)"
+        name: "title"
+        widget: "string"
+        hint: "Une seule ligne : par exemple « Clarinette Yamaha YCL-26II n°017593 »."
       - label: "Famille"
         name: "famille"
         widget: "select"
         options: ["Saxophone", "Clarinette", "Flûte", "Trompette", "Cor", "Autre"]
-      - { label: "Modèle", name: "modele", widget: "string", required: false }
       - { label: "Mensualité (€)", name: "mensualite", widget: "number", required: false, hint: "Laisser vide affiche « sur demande »." }
-      - { label: "Caution — valeur de l'instrument (€)", name: "caution", widget: "number", required: false, hint: "Montant du chèque de caution, égal à la valeur de l'instrument." }
-      - label: "État"
-        name: "etat"
-        widget: "select"
-        required: false
-        options: ["État neuf", "Très bon état", "Bon état", "En état"]
+      - { label: "Caution — valeur de l'instrument (€)", name: "caution", widget: "number", required: false, hint: "Montant du chèque de caution, égal à la valeur de l'instrument. Conservé pour l'atelier : jamais affiché sur le site public." }
       - { label: "Photo", name: "photo", widget: "image", required: false }
       - label: "Disponible"
         name: "disponible"

@@ -62,12 +62,13 @@ const occasions = defineCollection({
 const locations = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/locations' }),
   schema: z.object({
+    // Nom complet sur une ligne : « Clarinette Yamaha YCL-26II n°017593 ».
     title: z.string(),
     famille: z.string(),
-    modele: z.string().optional(),
     mensualite: z.number().optional(),
+    // Montant du chèque de caution : conservé pour le suivi de l'atelier,
+    // jamais affiché sur le site public.
     caution: z.number().optional(),
-    etat: z.string().optional(),
     disponible: z.boolean().optional(),
     photo: z.string().optional(),
   }),

@@ -80,25 +80,17 @@ const etapes = [
             <tr>
               <th class="px-4 py-3 font-semibold">Instrument</th>
               <th class="px-4 py-3 font-semibold">Mensualité</th>
-              <th class="hidden px-4 py-3 font-semibold sm:table-cell">Caution (chèque)</th>
-              <th class="hidden px-4 py-3 font-semibold sm:table-cell">État</th>
               <th class="px-4 py-3 font-semibold">Disponibilité</th>
             </tr>
           </thead>
           <tbody>
             {instruments.map((instrument) => {
-              const { title: nom, famille, modele, mensualite, caution, etat, disponible } = instrument.data;
+              const { title: nom, mensualite, disponible } = instrument.data;
               const libre = disponible !== false;
               return (
                 <tr class="border-b border-stone-100 last:border-0">
-                  <td class="px-4 py-3">
-                    <span class="font-semibold text-brand">{nom}</span>
-                    {modele && <span class="block text-xs text-stone-500">{modele}</span>}
-                    {famille !== nom && <span class="block text-xs text-stone-400">{famille}</span>}
-                  </td>
+                  <td class="px-4 py-3 font-semibold text-brand">{nom}</td>
                   <td class="px-4 py-3">{mensualite ? `${mensualite} € / mois` : <span class="text-stone-500">sur demande</span>}</td>
-                  <td class="hidden px-4 py-3 sm:table-cell">{caution ? `${caution} €` : <span class="text-stone-500">—</span>}</td>
-                  <td class="hidden px-4 py-3 text-stone-600 sm:table-cell">{etat ?? '—'}</td>
                   <td class="px-4 py-3">
                     <span class:list={[
                       'inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider',
