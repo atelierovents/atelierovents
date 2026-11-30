@@ -58,23 +58,23 @@ const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
     );
   })}
 
-  <!-- Location : présentation de l'offre, sans la liste des instruments. -->
+  <!-- Location : présentation de l'offre, sans la liste des instruments.
+       Même gabarit que la section « L'atelier » : pas de photo, donc pleine
+       largeur de texte, titre, paragraphe et bouton. -->
   {locationPage && (
-    <section class="border-y border-gold-100 bg-gold-50">
-      <div class="mx-auto grid max-w-5xl items-center gap-8 px-4 py-12 md:grid-cols-[1fr_auto]">
-        <div>
-          <h2 class="mb-3 text-2xl font-bold text-brand">{locationPage.data.title}</h2>
-          {locationPage.data.tagline && (
-            <p class="mb-5 max-w-xl text-stone-600">{locationPage.data.tagline}</p>
-          )}
+    <section class="mx-auto max-w-3xl px-4 py-12">
+      <h2 class="mb-4 text-2xl font-bold text-brand">{locationPage.data.title}</h2>
+      {locationPage.data.tagline && (
+        <div class="mb-6 space-y-3 text-stone-600">
+          <p>{locationPage.data.tagline}</p>
         </div>
-        <a
-          href="/location"
-          class="shrink-0 rounded-lg bg-brand px-6 py-3 font-medium text-white transition hover:bg-brand-dark"
-        >
-          Voir les instruments de location
-        </a>
-      </div>
+      )}
+      <a
+        href="/location"
+        class="inline-block rounded-lg bg-brand px-6 py-3 font-medium text-white transition hover:bg-brand-dark"
+      >
+        Voir les instruments de location
+      </a>
     </section>
   )}
 
