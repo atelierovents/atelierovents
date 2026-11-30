@@ -3,7 +3,7 @@ title: Spécialiste des instruments à vent
 subtitle: ""
 tagline: Clairvaux d'Aveyron
 sections:
-  - heading: L'atelier
+  - heading: Réparation et entretien
     text: Le cœur de notre métier, c'est l'entretien et la réparation de vos
       instruments à vent, cuivres et bois. Pour une réparation d'urgence, une
       révision annuelle, la restauration d'un instrument ancien, nous mettrons

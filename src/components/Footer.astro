@@ -1,10 +1,39 @@
+---
+import { site } from '../lib/site';
+---
+
 <footer class="bg-brand text-stone-200 mt-16">
-  <div class="max-w-5xl mx-auto px-4 py-8 text-sm flex flex-col md:flex-row justify-between gap-4">
-    <p>© {new Date().getFullYear()} Atelier Ô Vents</p>
-    <p>
-      <a href="/contact" class="hover:text-gold-light">Contact</a>
-      · <a href="/mentions-legales" class="hover:text-gold-light">Mentions légales</a>
-      · <a href="/confidentialite" class="hover:text-gold-light">Confidentialité</a>
-    </p>
+  <div class="max-w-5xl mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 text-sm">
+    <div>
+      <p class="font-semibold text-white mb-2">{site.name}</p>
+      <p class="leading-relaxed">
+        {site.street}<br />
+        {site.postalCode} {site.city}
+      </p>
+      <p class="mt-2 text-stone-300">Accueil sur rendez-vous</p>
+    </div>
+
+    <div>
+      <p class="font-semibold text-white mb-2">Nous joindre</p>
+      <p>
+        <a href={site.phone.href} class="hover:text-gold-light transition">{site.phone.label}</a>
+      </p>
+      <p>
+        <a href={`mailto:${site.email}`} class="hover:text-gold-light transition">{site.email}</a>
+      </p>
+    </div>
+
+    <div>
+      <p class="font-semibold text-white mb-2">Le site</p>
+      <ul class="space-y-1">
+        <li><a href="/contact" class="hover:text-gold-light transition">Contact</a></li>
+        <li><a href="/mentions-legales" class="hover:text-gold-light transition">Mentions légales</a></li>
+        <li><a href="/confidentialite" class="hover:text-gold-light transition">Confidentialité</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="max-w-5xl mx-auto px-4 pb-8 text-xs text-stone-300">
+    © {new Date().getFullYear()} {site.name}
   </div>
 </footer>

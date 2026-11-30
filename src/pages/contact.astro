@@ -2,6 +2,7 @@
 import Layout from '../components/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { getEntry } from 'astro:content';
+import { site } from '../lib/site';
 
 const entry = await getEntry('pages', 'contact');
 const { title, tagline } = entry.data;
@@ -10,7 +11,7 @@ const { Content } = await entry.render();
 // Coordonnées de l'atelier, reprises de la carte affichée plus bas.
 const lat = '44.4275280';
 const lon = '2.4106785';
-const phone = { label: '07 89 84 36 01', href: 'tel:+33789843601' };
+const phone = site.phone;
 ---
 
 <Layout title="Contact" description={tagline || "Contactez l'Atelier Ô Vents pour un devis ou une question."}>
