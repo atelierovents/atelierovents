@@ -66,6 +66,8 @@ const locations = defineCollection({
     title: z.string(),
     famille: z.string(),
     mensualite: z.number().optional(),
+    // Numéro de série : suivi interne de l'atelier, jamais rendu sur le site.
+    numero_serie: z.string().optional(),
     // Montant du chèque de caution : conservé pour le suivi de l'atelier,
     // jamais affiché sur le site public.
     caution: z.number().optional(),
