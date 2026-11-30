@@ -215,8 +215,8 @@ collections:
         hint: "Peut rester vide dans un brouillon ; à renseigner avant publication."
 
   - name: "locations"
-    label: "Location — instruments"
-    label_singular: "Instrument loué"
+    label: "Instruments de location"
+    label_singular: "Instrument de location"
     folder: "src/content/locations"
     create: true
     slug: "{{slug}}"
