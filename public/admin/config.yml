@@ -225,10 +225,6 @@ collections:
         name: "title"
         widget: "string"
         hint: "Une seule ligne : par exemple « Clarinette Yamaha YCL-26II n°017593 »."
-      - label: "Famille"
-        name: "famille"
-        widget: "select"
-        options: ["Saxophone", "Clarinette", "Flûte", "Trompette", "Cor", "Autre"]
       - label: "Numéro de série"
         name: "numero_serie"
         widget: "string"

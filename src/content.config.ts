@@ -64,7 +64,6 @@ const locations = defineCollection({
   schema: z.object({
     // Nom complet sur une ligne : « Clarinette Yamaha YCL-26II n°017593 ».
     title: z.string(),
-    famille: z.string(),
     mensualite: z.number().optional(),
     // Numéro de série : suivi interne de l'atelier, jamais rendu sur le site.
     numero_serie: z.string().optional(),

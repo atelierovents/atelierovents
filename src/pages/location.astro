@@ -11,7 +11,7 @@ const { Content } = await entry.render();
 // et le visiteur comprend qu'il peut se renseigner pour le suivant.
 const instruments = (await getCollection('locations')).sort((a, b) => {
   const dispo = Number(b.data.disponible !== false) - Number(a.data.disponible !== false);
-  return dispo !== 0 ? dispo : a.data.famille.localeCompare(b.data.famille);
+  return dispo !== 0 ? dispo : a.data.title.localeCompare(b.data.title, 'fr');
 });
 const libres = instruments.filter((i) => i.data.disponible !== false).length;
 
