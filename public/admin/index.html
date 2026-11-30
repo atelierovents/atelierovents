@@ -8,6 +8,19 @@
   </head>
   <body>
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <!-- La locale française livrée avec Decap n'a pas la clé du bandeau
+         « Unpublished Entries » : on la complète sur l'objet déjà chargé par
+         le CMS, sans recopier toute la traduction (elle resterait figée). -->
+    <script>
+      (function completeFrenchLocale() {
+        if (!window.CMS || typeof CMS.getLocale !== 'function') return;
+        const fr = CMS.getLocale('fr');
+        const entries = fr && fr.collection && fr.collection.entries;
+        if (entries && !entries.unpublishedHeader) {
+          entries.unpublishedHeader = 'Entrées non publiées';
+        }
+      })();
+    </script>
     <script>
       // L'aperçu d'une fiche peut être rendu dans un document séparé : la feuille
       // de style de l'admin ne l'atteint pas. On l'enregistre donc auprès de
