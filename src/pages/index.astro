@@ -1,18 +1,15 @@
 ---
 import Layout from '../components/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
-import { getEntry, getCollection } from 'astro:content';
+import { getEntry } from 'astro:content';
 
 const entry = await getEntry('pages', 'accueil');
 const { title, subtitle, tagline, sections = [] } = entry.data;
 
-// Location : la page et sa collection fournissent le texte et la liste, pour
-// que l'accueil suive automatiquement les instruments mis en location.
+// Location : l'accueil présente l'offre, pas le stock — le détail est sur la
+// page Location. Le titre et la phrase viennent de cette page, pour rester
+// modifiables depuis l'admin.
 const locationPage = await getEntry('pages', 'location');
-const allLocations = await getCollection('locations');
-const locations = allLocations
-  .filter((instrument) => instrument.data.disponible !== false)
-  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'fr'));
 
 /** Une ligne vide sépare deux paragraphes dans le champ « Texte » de l'admin. */
 const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
@@ -61,31 +58,14 @@ const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
     );
   })}
 
-  <!-- Location : bandeau construit à partir de la collection, pour qu'il reste
-       juste quand un instrument part ou revient. -->
-  {locationPage && allLocations.length > 0 && (
+  <!-- Location : présentation de l'offre, sans la liste des instruments. -->
+  {locationPage && (
     <section class="border-y border-gold-100 bg-gold-50">
       <div class="mx-auto grid max-w-5xl items-center gap-8 px-4 py-12 md:grid-cols-[1fr_auto]">
         <div>
           <h2 class="mb-3 text-2xl font-bold text-brand">{locationPage.data.title}</h2>
           {locationPage.data.tagline && (
             <p class="mb-5 max-w-xl text-stone-600">{locationPage.data.tagline}</p>
-          )}
-          {locations.length > 0 ? (
-            <ul class="flex flex-wrap gap-x-6 gap-y-1 text-sm">
-              {locations.map((instrument) => (
-                <li>
-                  <span class="font-semibold text-brand">{instrument.data.title}</span>
-                  {instrument.data.mensualite && (
-                    <span class="text-gold-dark"> — {instrument.data.mensualite} € / mois</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p class="text-sm text-stone-600">
-              Tous nos instruments sont loués en ce moment — écrivez-nous pour connaître les prochains retours.
-            </p>
           )}
         </div>
         <a
