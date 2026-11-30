@@ -176,6 +176,7 @@ collections:
 
   - name: "instruments"
     label: "Instruments d'occasion"
+    label_singular: "Instrument d'occasion"
     folder: "src/content/occasions"
     create: true
     slug: "{{slug}}"
