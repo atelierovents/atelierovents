@@ -4,8 +4,7 @@ import PageHeader from '../components/PageHeader.astro';
 import { getCollection, getEntry } from 'astro:content';
 
 const entry = await getEntry('pages', 'location');
-const { title, tagline, frais, faq } = entry.data;
-const { Content } = await entry.render();
+const { title, tagline, frais } = entry.data;
 
 // Un instrument loué reste au catalogue, avec son badge : la flotte bouge peu
 // et le visiteur comprend qu’il peut se renseigner pour le suivant.
@@ -15,60 +14,26 @@ const instruments = (await getCollection('locations')).sort((a, b) => {
 });
 const libres = instruments.filter((i) => i.data.disponible !== false).length;
 
-// Les trois informations que le visiteur cherche avant tout le reste.
+// Les trois chiffres qui décident, alignés sous le tableau.
 const essentiel = [
-  { titre: 'Mensuel', texte: 'Sans engagement de durée : vous arrêtez quand vous voulez.' },
+  { titre: 'Mensuel', texte: 'Sans engagement de durée.' },
   { titre: frais ? `${frais} € de frais` : 'Frais de dossier', texte: 'Au début de chaque contrat.' },
-  { titre: 'Caution', texte: "Un chèque de la valeur de l’instrument, non encaissé." },
-];
-
-const etapes = [
-  { titre: 'Vous choisissez', texte: 'Un instrument de la liste ci-dessous, ou vous nous dites ce que vous cherchez.' },
-  { titre: 'On prépare', texte: "L’instrument est réglé, nettoyé et vérifié à l’atelier avant chaque location." },
-  { titre: 'Vous repartez', texte: "Avec l’instrument prêt à jouer, le contrat et l’état des lieux signés." },
+  { titre: 'Caution', texte: 'Un chèque de la valeur de l’instrument, non encaissé.' },
 ];
 ---
 
 <Layout title={title} description={tagline}>
   <PageHeader title={title} tagline={tagline} />
 
-  <!-- L’essentiel -->
+  <!-- Les instruments d’abord : c’est ce que le musicien vient voir. -->
   <section class="max-w-5xl mx-auto px-4 pb-12">
-    <div class="grid gap-4 rounded-lg border border-gold-100 bg-gold-50 p-6 sm:grid-cols-3">
-      {essentiel.map((item) => (
-        <div>
-          <p class="text-lg font-medium text-brand">{item.titre}</p>
-          <p class="text-sm text-stone-600">{item.texte}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- Comment ça marche -->
-  <section class="max-w-5xl mx-auto px-4 pb-14">
-    <div class="grid gap-6 md:grid-cols-3">
-      {etapes.map((etape, index) => (
-        <div class="rounded-lg border border-stone-200 bg-white p-6">
-          <span class="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">
-            {index + 1}
-          </span>
-          <h2 class="text-lg font-medium text-brand mb-2">{etape.titre}</h2>
-          <p class="text-sm text-stone-600">{etape.texte}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- Instruments disponibles -->
-  <section class="max-w-5xl mx-auto px-4 pb-14">
     <h2 class="text-2xl font-medium text-brand mb-1">Les instruments</h2>
     <p class="text-stone-600 mb-6">
       {libres === 0
-        ? "Aucun instrument libre en ce moment."
+        ? 'Aucun instrument libre en ce moment — écrivez-nous pour connaître les prochains retours.'
         : libres === 1
           ? 'Un instrument disponible aujourd’hui.'
           : `${libres} instruments disponibles aujourd’hui.`}
-      La liste évolue : n’hésitez pas à nous demander ce qui arrive.
     </p>
 
     {instruments.length === 0 ? (
@@ -89,7 +54,7 @@ const etapes = [
               const libre = disponible !== false;
               return (
                 <tr class="border-b border-stone-100 last:border-0">
-                  <td class="px-4 py-3 font-semibold text-brand">{nom}</td>
+                  <td class="px-4 py-3 font-medium text-brand">{nom}</td>
                   <td class="px-4 py-3">{mensualite ? `${mensualite} € / mois` : <span class="text-stone-500">sur demande</span>}</td>
                   <td class="px-4 py-3">
                     <span class:list={[
@@ -112,28 +77,26 @@ const etapes = [
     </a>
   </section>
 
-  <!-- Questions fréquentes -->
-  {faq && faq.length > 0 && (
-    <section class="max-w-5xl mx-auto px-4 pb-14">
-      <h2 class="text-2xl font-medium text-brand mb-6">Questions fréquentes</h2>
-      <div class="max-w-3xl divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white">
-        {faq.map((item) => (
-          <details class="group px-5 py-4">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium text-brand">
-              {item.question}
-              <span class="text-gold-dark transition group-open:rotate-45">+</span>
-            </summary>
-            <p class="pt-3 text-sm leading-relaxed text-stone-600">{item.reponse}</p>
-          </details>
-        ))}
-      </div>
-    </section>
-  )}
-
-  <!-- Conditions -->
+  <!-- L’essentiel en trois chiffres, puis le détail ailleurs. -->
   <section class="max-w-5xl mx-auto px-4 pb-16">
-    <div class="prose max-w-3xl">
-      <Content />
+    <div class="grid gap-4 rounded-lg border border-gold-100 bg-gold-50 p-6 sm:grid-cols-3">
+      {essentiel.map((item) => (
+        <div>
+          <p class="text-lg font-medium text-brand">{item.titre}</p>
+          <p class="text-sm text-stone-600">{item.texte}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-8 max-w-3xl text-stone-600">
+      <p>
+        Vous choisissez un instrument, nous le réglons et le vérifions à l’atelier,
+        vous repartez avec — contrat et état des lieux signés.
+      </p>
+      <p class="mt-4 text-sm text-stone-500">
+        Durée, caution, entretien, retour : le détail est dans les
+        <a href="/conditions-location" class="text-gold-dark hover:underline">conditions générales de location</a>.
+      </p>
     </div>
   </section>
 </Layout>
