@@ -30,17 +30,17 @@ Site web : https://www.cloudflare.com
 
 ## Propriété intellectuelle
 
-L'ensemble des contenus présents sur ce site (textes, images, photographies, logos) est la propriété exclusive de l'éditeur ou fait l'objet d'une autorisation d'utilisation. Toute reproduction, même partielle, est interdite sans autorisation écrite préalable.
+L’ensemble des contenus présents sur ce site (textes, images, photographies, logos) est la propriété exclusive de l’éditeur ou fait l’objet d’une autorisation d’utilisation. Toute reproduction, même partielle, est interdite sans autorisation écrite préalable.
 
 ## Données personnelles
 
 Les informations recueillies via le formulaire de contact (nom, e-mail, téléphone, sujet, message) sont utilisées uniquement pour répondre à vos demandes. Elles ne sont ni vendues ni transmises à des tiers.
 
-Conformément au RGPD, vous disposez d'un droit d'accès, de rectification et de suppression de vos données. Pour exercer ces droits, contactez-nous à : contact@atelierovents.fr.
+Conformément au RGPD, vous disposez d’un droit d’accès, de rectification et de suppression de vos données. Pour exercer ces droits, contactez-nous à : contact@atelierovents.fr.
 
 ## Cookies
 
-Ce site n'utilise pas de cookies de suivi publicitaire. Seuls des cookies techniques strictement nécessaires au fonctionnement du site peuvent être utilisés.
+Ce site n’utilise pas de cookies de suivi publicitaire. Seuls des cookies techniques strictement nécessaires au fonctionnement du site peuvent être utilisés.
 
 ## Droit applicable
 

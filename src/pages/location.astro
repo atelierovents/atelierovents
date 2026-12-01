@@ -8,7 +8,7 @@ const { title, tagline, frais, faq } = entry.data;
 const { Content } = await entry.render();
 
 // Un instrument loué reste au catalogue, avec son badge : la flotte bouge peu
-// et le visiteur comprend qu'il peut se renseigner pour le suivant.
+// et le visiteur comprend qu’il peut se renseigner pour le suivant.
 const instruments = (await getCollection('locations')).sort((a, b) => {
   const dispo = Number(b.data.disponible !== false) - Number(a.data.disponible !== false);
   return dispo !== 0 ? dispo : a.data.title.localeCompare(b.data.title, 'fr');
@@ -19,20 +19,20 @@ const libres = instruments.filter((i) => i.data.disponible !== false).length;
 const essentiel = [
   { titre: 'Mensuel', texte: 'Sans engagement de durée : vous arrêtez quand vous voulez.' },
   { titre: frais ? `${frais} € de frais` : 'Frais de dossier', texte: 'Au début de chaque contrat.' },
-  { titre: 'Caution', texte: "Un chèque de la valeur de l'instrument, non encaissé." },
+  { titre: 'Caution', texte: "Un chèque de la valeur de l’instrument, non encaissé." },
 ];
 
 const etapes = [
   { titre: 'Vous choisissez', texte: 'Un instrument de la liste ci-dessous, ou vous nous dites ce que vous cherchez.' },
-  { titre: 'On prépare', texte: "L'instrument est réglé, nettoyé et vérifié à l'atelier avant chaque location." },
-  { titre: 'Vous repartez', texte: "Avec l'instrument prêt à jouer, le contrat et l'état des lieux signés." },
+  { titre: 'On prépare', texte: "L’instrument est réglé, nettoyé et vérifié à l’atelier avant chaque location." },
+  { titre: 'Vous repartez', texte: "Avec l’instrument prêt à jouer, le contrat et l’état des lieux signés." },
 ];
 ---
 
 <Layout title={title} description={tagline}>
   <PageHeader title={title} tagline={tagline} />
 
-  <!-- L'essentiel -->
+  <!-- L’essentiel -->
   <section class="max-w-5xl mx-auto px-4 pb-12">
     <div class="grid gap-4 rounded-lg border border-gold-100 bg-gold-50 p-6 sm:grid-cols-3">
       {essentiel.map((item) => (
@@ -66,9 +66,9 @@ const etapes = [
       {libres === 0
         ? "Aucun instrument libre en ce moment."
         : libres === 1
-          ? 'Un instrument disponible aujourd\'hui.'
-          : `${libres} instruments disponibles aujourd\'hui.`}
-      La liste évolue : n'hésitez pas à nous demander ce qui arrive.
+          ? 'Un instrument disponible aujourd’hui.'
+          : `${libres} instruments disponibles aujourd’hui.`}
+      La liste évolue : n’hésitez pas à nous demander ce qui arrive.
     </p>
 
     {instruments.length === 0 ? (

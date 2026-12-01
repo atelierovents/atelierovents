@@ -17,7 +17,7 @@ const { instrument } = Astro.props;
 const { title, prix, etat, vendu, photo, galerie } = instrument.data;
 const { Content } = await render(instrument);
 
-// La photo principale ouvre le carrousel, la galerie suit. L'admin écrit une
+// La photo principale ouvre le carrousel, la galerie suit. L’admin écrit une
 // simple liste de chemins ; les objets { image: … } restent acceptés pour ne
 // pas dépendre de la forme exacte du widget.
 const photos = [

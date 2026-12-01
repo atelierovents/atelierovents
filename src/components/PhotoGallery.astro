@@ -1,8 +1,8 @@
 ---
 /**
- * Carrousel de photos d'une fiche instrument.
+ * Carrousel de photos d’une fiche instrument.
  *
- * Une seule photo → aucun contrôle, l'image seule. Plusieurs photos → flèches,
+ * Une seule photo → aucun contrôle, l’image seule. Plusieurs photos → flèches,
  * compteur, vignettes cliquables, clavier et balayage tactile. Sans JavaScript,
  * la première photo reste affichée : le contenu est lisible, seuls les
  * contrôles deviennent inertes.
@@ -17,7 +17,7 @@ interface Props {
   label?: string;
 }
 
-const { photos, label = "Photos de l'instrument" } = Astro.props;
+const { photos, label = "Photos de l’instrument" } = Astro.props;
 const hasControls = photos.length > 1;
 ---
 

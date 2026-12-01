@@ -1,12 +1,12 @@
 /**
- * URL d'un instrument, dérivée de son nom affiché.
+ * URL d’un instrument, dérivée de son nom affiché.
  *
- * L'adresse d'une fiche se lit donc comme son titre — `/occasions/trombone-
+ * L’adresse d’une fiche se lit donc comme son titre — `/occasions/trombone-
  * complet-selmer-1200-n11948` — et non comme le nom du fichier Markdown, qui
- * n'est qu'un détail d'organisation interne (« exemple.md »).
+ * n’est qu’un détail d’organisation interne (« exemple.md »).
  *
  * Conséquence à connaître : renommer un instrument change son adresse. Les
- * liens déjà partagés vers l'ancienne adresse cessent alors de fonctionner.
+ * liens déjà partagés vers l’ancienne adresse cessent alors de fonctionner.
  */
 export const instrumentSlug = (title: string): string =>
   title
@@ -20,7 +20,7 @@ export const instrumentSlug = (title: string): string =>
 /**
  * Associe chaque entrée à son adresse, en départageant les noms identiques
  * (`-2`, `-3`…). Le calcul vit ici pour que la liste et les routes ne puissent
- * pas diverger — c'est exactement le décalage qui produisait des 404.
+ * pas diverger — c’est exactement le décalage qui produisait des 404.
  */
 export function instrumentSlugs(
   instruments: ReadonlyArray<{ id: string; data: { title: string } }>,

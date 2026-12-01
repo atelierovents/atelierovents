@@ -6,21 +6,21 @@ import { getEntry } from 'astro:content';
 const entry = await getEntry('pages', 'accueil');
 const { title, subtitle, tagline, sections = [] } = entry.data;
 
-// Location : l'accueil présente l'offre, pas le stock — le détail est sur la
+// Location : l’accueil présente l’offre, pas le stock — le détail est sur la
 // page Location. Le titre et la phrase viennent de cette page, pour rester
-// modifiables depuis l'admin.
+// modifiables depuis l’admin.
 const locationPage = await getEntry('pages', 'location');
 
-/** Une ligne vide sépare deux paragraphes dans le champ « Texte » de l'admin. */
+/** Une ligne vide sépare deux paragraphes dans le champ « Texte » de l’admin. */
 const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
 ---
 
 <Layout title={title} description={subtitle || tagline}>
   <PageHeader title={title} tagline={tagline} />
 
-  <!-- Sections alternées : texte d'un côté, photo de l'autre.
-       L'ordre s'inverse une section sur deux. Une section sans photo passe en
-       pleine largeur, ce qui permet de publier avant d'avoir les visuels. -->
+  <!-- Sections alternées : texte d’un côté, photo de l’autre.
+       L’ordre s’inverse une section sur deux. Une section sans photo passe en
+       pleine largeur, ce qui permet de publier avant d’avoir les visuels. -->
   {sections.map((section, index) => {
     const reversed = index % 2 === 1;
     return (
@@ -58,8 +58,8 @@ const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
     );
   })}
 
-  <!-- Location : présentation de l'offre, sans la liste des instruments.
-       Même gabarit que la section « L'atelier » : pas de photo, donc pleine
+  <!-- Location : présentation de l’offre, sans la liste des instruments.
+       Même gabarit que la section « L’atelier » : pas de photo, donc pleine
        largeur de texte, titre, paragraphe et bouton. -->
   {locationPage && (
     <section class="mx-auto max-w-3xl px-4 py-12">

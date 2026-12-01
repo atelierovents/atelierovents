@@ -7,7 +7,7 @@ tagline: Une question, une demande particulière ? Laissez-nous votre message,
 
 **Atelier Ô Vents**\
 15 avenue de la Tour\
-12330 Clairvaux-d'Aveyron\
+12330 Clairvaux-d’Aveyron\
 Téléphone : [07 89 84 36 01](tel:+33789843601)\
 E-mail : contact@atelierovents.fr
 

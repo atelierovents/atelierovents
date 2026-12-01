@@ -10,9 +10,9 @@ interface Props {
 const { title, description } = Astro.props;
 
 // Les champs « description » du CMS peuvent être vidés : une balise meta vide
-// n'apporte rien à Google et laisse la place à un extrait aléatoire.
+// n’apporte rien à Google et laisse la place à un extrait aléatoire.
 const metaDescription =
-  (description ?? '').trim() || "Atelier de réparation d'instruments à vent";
+  (description ?? '').trim() || "Atelier de réparation d’instruments à vent";
 ---
 
 <!doctype html>

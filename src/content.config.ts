@@ -1,7 +1,7 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-// Une section de l'accueil : bloc texte + photo, affiché en colonnes alternées.
+// Une section de l’accueil : bloc texte + photo, affiché en colonnes alternées.
 // Les champs facultatifs laissent ajouter la photo et le bouton plus tard sans
 // casser le build (une section sans photo passe simplement en pleine largeur).
 const homeSection = z.object({
@@ -14,7 +14,7 @@ const homeSection = z.object({
 });
 
 // Un bloc de la page Atelier (Bois, Cuivres) : titre, sous-titre, contenu Markdown.
-// Il vit dans le fichier de la page pour que l'admin tienne sur un seul écran.
+// Il vit dans le fichier de la page pour que l’admin tienne sur un seul écran.
 const atelierBlock = z.object({
   title: z.string(),
   subtitle: z.string().optional(),
@@ -29,9 +29,9 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     subtitle: z.string().optional(),
-    // Phrase d'accroche facultative, affichée sous le filet du bandeau.
+    // Phrase d’accroche facultative, affichée sous le filet du bandeau.
     tagline: z.string().optional(),
-    // Frais de dossier affichés dans le bandeau « L'essentiel » de la location.
+    // Frais de dossier affichés dans le bandeau « L’essentiel » de la location.
     frais: z.number().optional(),
     // Questions fréquentes de la page Location : paires question / réponse.
     faq: z.array(z.object({ question: z.string(), reponse: z.string() })).optional(),
@@ -41,14 +41,14 @@ const pages = defineCollection({
   }),
 });
 
-// Collection pour les instruments d'occasion
+// Collection pour les instruments d’occasion
 const occasions = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/occasions' }),
   schema: z.object({
     title: z.string(),
     prix: z.number().optional(),
     etat: z.string().optional(),
-    // Un instrument vendu garde sa fiche — elle documente l'atelier — mais sort
+    // Un instrument vendu garde sa fiche — elle documente l’atelier — mais sort
     // de la liste des occasions disponibles.
     vendu: z.boolean().optional(),
     photo: z.string().optional(),
@@ -65,9 +65,9 @@ const locations = defineCollection({
     // Nom complet sur une ligne : « Clarinette Yamaha YCL-26II n°017593 ».
     title: z.string(),
     mensualite: z.number().optional(),
-    // Numéro de série : suivi interne de l'atelier, jamais rendu sur le site.
+    // Numéro de série : suivi interne de l’atelier, jamais rendu sur le site.
     numero_serie: z.string().optional(),
-    // Montant du chèque de caution : conservé pour le suivi de l'atelier,
+    // Montant du chèque de caution : conservé pour le suivi de l’atelier,
     // jamais affiché sur le site public.
     caution: z.number().optional(),
     disponible: z.boolean().optional(),
