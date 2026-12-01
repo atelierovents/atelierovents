@@ -5,7 +5,7 @@ import { site } from '../lib/site';
 <footer class="bg-brand text-stone-200 mt-16">
   <div class="max-w-5xl mx-auto px-4 py-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3 text-sm">
     <div>
-      <p class="font-semibold text-white mb-2">{site.name}</p>
+      <p class="font-medium text-white mb-2">{site.name}</p>
       <p class="leading-relaxed">
         {site.street}<br />
         {site.postalCode} {site.city}
@@ -14,7 +14,7 @@ import { site } from '../lib/site';
     </div>
 
     <div>
-      <p class="font-semibold text-white mb-2">Nous joindre</p>
+      <p class="font-medium text-white mb-2">Nous joindre</p>
       <p>
         <a href={site.phone.href} class="hover:text-gold-light transition">{site.phone.label}</a>
       </p>
@@ -24,7 +24,7 @@ import { site } from '../lib/site';
     </div>
 
     <div>
-      <p class="font-semibold text-white mb-2">Le site</p>
+      <p class="font-medium text-white mb-2">Le site</p>
       <ul class="space-y-1">
         <li><a href="/contact" class="hover:text-gold-light transition">Contact</a></li>
         <li><a href="/mentions-legales" class="hover:text-gold-light transition">Mentions légales</a></li>

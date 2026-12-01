@@ -36,7 +36,7 @@ const instruments = all.filter((instrument) => instrument.data.vendu !== true);
               <img src={instrument.data.photo} alt={instrument.data.title} class="w-full aspect-[4/3] object-cover" />
             )}
             <div class="p-6">
-              <h2 class="text-xl font-bold text-brand mb-1">{instrument.data.title}</h2>
+              <h2 class="text-xl font-medium text-brand mb-1">{instrument.data.title}</h2>
               <div class="flex items-center gap-4 text-sm">
                 {instrument.data.prix && (
                   <span class="font-semibold text-gold-dark">{instrument.data.prix} €</span>
@@ -57,7 +57,7 @@ const instruments = all.filter((instrument) => instrument.data.vendu !== true);
   <section class="max-w-5xl mx-auto px-4 pb-16">
     <div class="flex flex-col items-start justify-between gap-4 rounded-lg border border-gold-100 bg-gold-50 p-6 sm:flex-row sm:items-center">
       <div>
-        <p class="text-lg font-semibold text-brand">Vous cherchez plutôt à louer ?</p>
+        <p class="text-lg font-medium text-brand">Vous cherchez plutôt à louer ?</p>
         <p class="text-sm text-stone-600">Location mensuelle, sans engagement, avec caution par chèque.</p>
       </div>
       <a href="/location" class="shrink-0 rounded-lg bg-brand px-5 py-2.5 text-sm font-medium text-white transition hover:bg-brand-dark">

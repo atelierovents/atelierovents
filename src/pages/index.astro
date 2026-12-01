@@ -31,7 +31,7 @@ const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
         ]}
       >
         <div class:list={[reversed && 'md:order-2']}>
-          <h2 class="text-2xl font-bold text-brand mb-4">{section.heading}</h2>
+          <h2 class="text-2xl font-medium text-brand mb-4">{section.heading}</h2>
           <div class="text-stone-600 mb-6 space-y-3">
             {paragraphs(section.text).map((paragraph) => <p>{paragraph}</p>)}
           </div>
@@ -63,7 +63,7 @@ const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
        largeur de texte, titre, paragraphe et bouton. -->
   {locationPage && (
     <section class="mx-auto max-w-3xl px-4 py-12">
-      <h2 class="mb-4 text-2xl font-bold text-brand">{locationPage.data.title}</h2>
+      <h2 class="mb-4 text-2xl font-medium text-brand">{locationPage.data.title}</h2>
       {locationPage.data.tagline && (
         <div class="mb-6 space-y-3 text-stone-600">
           <p>{locationPage.data.tagline}</p>

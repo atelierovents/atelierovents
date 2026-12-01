@@ -43,6 +43,10 @@ export default {
             '--tw-prose-hr': theme('colors.stone.200'),
             '--tw-prose-bullets': theme('colors.gold.DEFAULT'),
             '--tw-prose-counters': theme('colors.gold.dark'),
+            // Titres de contenu : même allègement que le reste du site.
+            h2: { fontWeight: '500' },
+            h3: { fontWeight: '500' },
+            h4: { fontWeight: '500' },
           },
         },
       }),

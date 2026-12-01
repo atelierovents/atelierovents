@@ -35,7 +35,7 @@ const cuivresHtml = await toHtml(cuivres?.body);
           <img src={bois.photo} alt={bois.photoAlt ?? ''} class="w-full h-48 object-cover" />
         )}
         <div class="p-6">
-          <h2 class="text-2xl font-bold text-brand mb-1">{bois.title}</h2>
+          <h2 class="text-2xl font-medium text-brand mb-1">{bois.title}</h2>
           {bois.subtitle && <p class="text-sm text-stone-500 mb-4">{bois.subtitle}</p>}
           <div class="prose prose-sm" set:html={boisHtml} />
         </div>
@@ -48,7 +48,7 @@ const cuivresHtml = await toHtml(cuivres?.body);
           <img src={cuivres.photo} alt={cuivres.photoAlt ?? ''} class="w-full h-48 object-cover" />
         )}
         <div class="p-6">
-          <h2 class="text-2xl font-bold text-brand mb-1">{cuivres.title}</h2>
+          <h2 class="text-2xl font-medium text-brand mb-1">{cuivres.title}</h2>
           {cuivres.subtitle && <p class="text-sm text-stone-500 mb-4">{cuivres.subtitle}</p>}
           <div class="prose prose-sm" set:html={cuivresHtml} />
         </div>

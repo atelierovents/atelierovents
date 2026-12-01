@@ -37,7 +37,7 @@ const etapes = [
     <div class="grid gap-4 rounded-lg border border-gold-100 bg-gold-50 p-6 sm:grid-cols-3">
       {essentiel.map((item) => (
         <div>
-          <p class="text-lg font-semibold text-brand">{item.titre}</p>
+          <p class="text-lg font-medium text-brand">{item.titre}</p>
           <p class="text-sm text-stone-600">{item.texte}</p>
         </div>
       ))}
@@ -52,7 +52,7 @@ const etapes = [
           <span class="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand text-sm font-semibold text-white">
             {index + 1}
           </span>
-          <h2 class="text-lg font-semibold text-brand mb-2">{etape.titre}</h2>
+          <h2 class="text-lg font-medium text-brand mb-2">{etape.titre}</h2>
           <p class="text-sm text-stone-600">{etape.texte}</p>
         </div>
       ))}
@@ -61,7 +61,7 @@ const etapes = [
 
   <!-- Instruments disponibles -->
   <section class="max-w-5xl mx-auto px-4 pb-14">
-    <h2 class="text-2xl font-semibold text-brand mb-1">Les instruments</h2>
+    <h2 class="text-2xl font-medium text-brand mb-1">Les instruments</h2>
     <p class="text-stone-600 mb-6">
       {libres === 0
         ? "Aucun instrument libre en ce moment."
@@ -115,7 +115,7 @@ const etapes = [
   <!-- Questions fréquentes -->
   {faq && faq.length > 0 && (
     <section class="max-w-5xl mx-auto px-4 pb-14">
-      <h2 class="text-2xl font-semibold text-brand mb-6">Questions fréquentes</h2>
+      <h2 class="text-2xl font-medium text-brand mb-6">Questions fréquentes</h2>
       <div class="max-w-3xl divide-y divide-stone-200 rounded-lg border border-stone-200 bg-white">
         {faq.map((item) => (
           <details class="group px-5 py-4">
