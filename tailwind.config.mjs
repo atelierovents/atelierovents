@@ -25,11 +25,11 @@ export default {
           dark: '#4f321a',
         },
       },
-      // Work Sans pour tout le texte : une grotesque humaniste, plus tenue que
+      // Figtree pour tout le texte : géométrique et chaleureuse, plus tenue que
       // Nunito Sans, qui laissait les paragraphes mous. Quicksand reste la
       // police du logo, vectorisée dans le SVG.
       fontFamily: {
-        sans: ['"Work Sans"', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['"Figtree"', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
       },
       // Le contenu Markdown (prose) suit la même palette que le reste du site.
       typography: (theme) => ({
