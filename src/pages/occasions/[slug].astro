@@ -28,33 +28,43 @@ const photos = [
 ---
 
 <Layout title={title} description={`${title} — ${etat ?? ''}`}>
-  <section class="max-w-3xl mx-auto px-4 py-16">
-    <a href="/occasions" class="text-sm text-gold-dark hover:underline mb-6 inline-block">← Retour aux occasions</a>
+  <!-- Deux colonnes sur grand écran : la galerie à gauche, la fiche à droite.
+       En portrait, une seule colonne donnerait une image de 900 px de haut,
+       qui écrase le reste de la page. Sur mobile, la pile reste dans l’ordre
+       galerie puis texte. -->
+  <section class="mx-auto max-w-5xl px-4 py-12 lg:py-16">
+    <a href="/occasions" class="mb-6 inline-block text-sm text-gold-dark hover:underline">← Retour aux occasions</a>
 
-    {photos.length > 0 && (
-      <PhotoGallery photos={photos.map((src) => ({ src, alt: title }))} label={`Photos de ${title}`} />
-    )}
-
-    <h1 class="text-3xl font-medium text-brand mb-2">{title}</h1>
-
-    <div class="flex items-center gap-4 mb-8">
-      {vendu ? (
-        <span class="rounded-full bg-stone-200 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-stone-600">
-          Vendu
-        </span>
-      ) : (
-        prix && <span class="text-2xl font-semibold text-gold-dark">{prix} €</span>
+    <div class="grid gap-8 lg:grid-cols-2 lg:gap-12 lg:items-start">
+      {photos.length > 0 && (
+        <div class="lg:sticky lg:top-8">
+          <PhotoGallery photos={photos.map((src) => ({ src, alt: title }))} label={`Photos de ${title}`} />
+        </div>
       )}
-      {etat && <span class="text-stone-500">{etat}</span>}
-    </div>
 
-    <div class="prose mb-8">
-      <Content />
-    </div>
+      <div>
+        <h1 class="text-3xl font-medium text-brand mb-2">{title}</h1>
 
-    <a href="/contact" class="bg-brand text-white px-6 py-3 rounded-lg hover:bg-brand-dark transition font-medium">
-      {vendu ? 'Chercher un instrument similaire' : 'Nous contacter pour cet instrument'}
-    </a>
+        <div class="flex items-center gap-4 mb-6">
+          {vendu ? (
+            <span class="rounded-full bg-stone-200 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-stone-600">
+              Vendu
+            </span>
+          ) : (
+            prix && <span class="text-2xl font-semibold text-gold-dark">{prix} €</span>
+          )}
+          {etat && <span class="text-stone-500">{etat}</span>}
+        </div>
+
+        <div class="prose mb-8">
+          <Content />
+        </div>
+
+        <a href="/contact" class="bg-brand text-white px-6 py-3 rounded-lg hover:bg-brand-dark transition font-medium">
+          {vendu ? 'Chercher un instrument similaire' : 'Nous contacter pour cet instrument'}
+        </a>
+      </div>
+    </div>
   </section>
 
   <!-- Même renvoi que sur la liste : beaucoup de visiteurs arrivent
