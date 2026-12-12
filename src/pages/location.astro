@@ -46,11 +46,11 @@ const essentiel = [
           return (
             <div class="flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-white">
               {photo ? (
-                <img src={photo} alt={nom} loading="lazy" class="aspect-[4/3] w-full object-cover" />
+                <img src={photo} alt={nom} loading="lazy" class="aspect-[3/4] w-full object-cover" />
               ) : (
                 // Sans photo, un aplat discret tient la hauteur de la carte et
                 // évite la case vide qui donne l'impression d'une image cassée.
-                <div class="flex aspect-[4/3] items-center justify-center bg-brand-50">
+                <div class="flex aspect-[3/4] items-center justify-center bg-brand-50">
                   <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="text-brand/25" aria-hidden="true">
                     <path d="M9 18V5l12-2v13" />
                     <circle cx="6" cy="18" r="3" />

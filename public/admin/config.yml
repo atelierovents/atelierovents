@@ -46,7 +46,7 @@ collections:
                 name: "image"
                 widget: "image"
                 required: false
-                hint: "Sans photo, la section s’affiche en pleine largeur. Format conseillé : 4:3, 1600 px de large, WebP."
+                hint: "Sans photo, la section s’affiche en pleine largeur. Format conseillé : 3:4, 1200 px de large, WebP."
               - label: "Description de la photo"
                 name: "imageAlt"
                 widget: "string"
@@ -86,7 +86,7 @@ collections:
                 name: "photo"
                 widget: "image"
                 required: false
-                hint: "Facultative. 4:3, 1600 px de large, WebP."
+                hint: "Facultative. 3:4, 1200 px de large, WebP."
               - label: "Description de la photo"
                 name: "photoAlt"
                 widget: "string"
@@ -104,7 +104,7 @@ collections:
                 name: "photo"
                 widget: "image"
                 required: false
-                hint: "Facultative. 4:3, 1600 px de large, WebP."
+                hint: "Facultative. 3:4, 1200 px de large, WebP."
               - label: "Description de la photo"
                 name: "photoAlt"
                 widget: "string"
@@ -205,12 +205,12 @@ collections:
         name: "photo"
         widget: "image"
         required: false
-        hint: "Cadrage horizontal 4:3, 1600 px de large, WebP, moins de 300 Ko."
+        hint: "Cadrage vertical 3:4, 1200 px de large (1600 px de haut), WebP, moins de 150 Ko."
       - label: "Galerie"
         name: "galerie"
         widget: "list"
         required: false
-        hint: "La photo principale ouvre le carrousel, puis ces photos dans l’ordre. Le glisser-déposer change l’ordre. Même format que la photo principale : 4:3, 1600 px de large, WebP. Astuce : déposez d’abord tous les fichiers d’un coup dans la médiathèque (bouton « Media » en haut), puis ajoutez-les ici — chaque entrée n’accepte qu’un fichier."
+        hint: "La photo principale ouvre le carrousel, puis ces photos dans l’ordre. Le glisser-déposer change l’ordre. Même format que la photo principale : 3:4, 1200 px de large, WebP. Astuce : déposez d’abord tous les fichiers d’un coup dans la médiathèque (bouton « Media » en haut), puis ajoutez-les ici — chaque entrée n’accepte qu’un fichier."
         field: { label: "Photo", name: "image", widget: "image" }
       - label: "Description"
         name: "body"

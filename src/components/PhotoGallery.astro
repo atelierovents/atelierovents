@@ -29,7 +29,7 @@ const hasControls = photos.length > 1;
           <img
             src={photo.src}
             alt={photos.length > 1 ? `${photo.alt} — photo ${index + 1} sur ${photos.length}` : photo.alt}
-            class="block aspect-[4/3] w-full object-contain"
+            class="block aspect-[3/4] w-full object-contain"
             loading={index === 0 ? 'eager' : 'lazy'}
             decoding="async"
           />
