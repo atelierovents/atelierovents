@@ -1,0 +1,44 @@
+name: Renommer les photos ajoutées
+
+# Se déclenche sur les propositions de modification (Decap en crée une par
+# brouillon). Le script ne renomme que les fichiers ajoutés dans la branche,
+# jamais ceux qui existaient déjà sur la branche de publication.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "public/images/uploads/**"
+      - "src/content/**/*.md"
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    # Une PR venant d'un fork ne peut pas être modifiée par ce workflow.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Renommer les photos
+        run: node scripts/rename-images.mjs --base origin/${{ github.base_ref }}
+
+      - name: Publier le renommage dans la branche
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Rien à renommer."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Renomme les photos ajoutées"
+          git push origin HEAD:${{ github.head_ref }}
