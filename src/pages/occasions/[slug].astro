@@ -14,7 +14,7 @@ export async function getStaticPaths() {
 }
 
 const { instrument } = Astro.props;
-const { title, prix, etat, vendu, photo, galerie } = instrument.data;
+const { title, prix, etat, vendu, photo, galerie, numero_serie } = instrument.data;
 const { Content } = await render(instrument);
 
 // La photo principale ouvre le carrousel, la galerie suit. L’admin écrit une
@@ -44,6 +44,9 @@ const photos = [
 
       <div>
         <h1 class="text-3xl font-medium text-brand mb-2">{title}</h1>
+        {numero_serie && (
+          <p class="mb-4 text-sm text-stone-500">N° de série : {numero_serie}</p>
+        )}
 
         <div class="flex items-center gap-4 mb-6">
           {vendu ? (
