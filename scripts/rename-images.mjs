@@ -22,7 +22,10 @@ const IMAGE_RE = /\.(webp|jpe?g|png|avif)$/i;
 // --- arguments ---
 const argv = process.argv.slice(2);
 const dryRun = argv.includes('--dry-run');
-const base = (argv.find((a) => a.startsWith('--base=')) ?? argv[argv.indexOf('--base') + 1] ?? 'origin/main').replace(/^--base=/, '');
+let base = 'origin/main';
+const baseEq = argv.find((a) => a.startsWith('--base='));
+if (baseEq) base = baseEq.slice('--base='.length);
+else if (argv.indexOf('--base') >= 0) base = argv[argv.indexOf('--base') + 1] ?? base;
 const filesIdx = argv.indexOf('--files');
 const explicit = filesIdx >= 0 ? argv.slice(filesIdx + 1).filter((a) => !a.startsWith('--')) : null;
 
