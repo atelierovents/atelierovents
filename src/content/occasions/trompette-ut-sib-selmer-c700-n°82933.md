@@ -1,5 +1,6 @@
 ---
-title: Trompette ut/sib Selmer C700 n°82933
+title: Trompette ut/sib Selmer C700
+numero_serie: "82933"
 prix: 400
 etat: Bon état
 vendu: false
