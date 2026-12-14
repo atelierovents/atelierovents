@@ -188,6 +188,11 @@ collections:
         name: "title"
         widget: "string"
         hint: "Une seule ligne : par exemple « Saxhorn basse Courtois AC164 n°12705 »."
+      - label: "Numéro de série"
+        name: "numero_serie"
+        widget: "string"
+        required: false
+        hint: "Sert au nom des photos (ex. trombone-selmer-1200-0011948-1.webp). Sans lui, les photos gardent leur nom d’origine."
       - { label: "Prix (€)", name: "prix", widget: "number", required: false }
       - label: "État"
         name: "etat"

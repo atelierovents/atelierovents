@@ -44,6 +44,9 @@ const occasions = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/occasions' }),
   schema: z.object({
     title: z.string(),
+    // Numéro de série : sert au renommage automatique des photos, et peut
+    // être affiché plus tard dans la fiche.
+    numero_serie: z.string().optional(),
     prix: z.number().optional(),
     etat: z.string().optional(),
     // Un instrument vendu garde sa fiche — elle documente l’atelier — mais sort
