@@ -1,5 +1,6 @@
 ---
-title: Saxophone alto Selmer Mark VII n°245696
+numero_serie: "245696"
+title: Saxophone alto Selmer Mark VII
 prix: 2600
 etat: Très bon état
 vendu: false
