@@ -28,6 +28,9 @@ jobs:
         with:
           node-version: 20
 
+      - name: Récupérer la branche de base
+        run: git fetch origin +refs/heads/${{ github.base_ref }}:refs/remotes/origin/${{ github.base_ref }}
+
       - name: Renommer les photos
         run: node scripts/rename-images.mjs --base origin/${{ github.base_ref }}
 
