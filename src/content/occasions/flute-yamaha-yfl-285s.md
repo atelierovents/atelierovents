@@ -1,6 +1,6 @@
 ---
 numero_serie: "016116"
-title: Flûte Yamaha YFL-285s n°016116
+title: Flûte Yamaha YFL-285s
 prix: 520
 etat: Très bon état
 vendu: false

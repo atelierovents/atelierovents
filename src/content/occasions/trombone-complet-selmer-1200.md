@@ -1,6 +1,6 @@
 ---
 numero_serie: "11948"
-title: Trombone complet Selmer 1200 n°11948
+title: Trombone complet Selmer 1200
 prix: 750
 etat: Bon état
 vendu: true
