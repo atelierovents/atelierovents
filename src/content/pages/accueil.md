@@ -16,7 +16,7 @@ sections:
     text: Découvrez des instruments d’occasion fraîchement révisés et prêts à jouer.
       Venez essayer et trouver celui qui accompagnera vos prochaines aventures
       musicales.
-    image: /images/uploads/p1030547.webp
+    image: /images/uploads/saxhorn-basse-courtois-ac164-12705-3.webp
     imageAlt: Instruments d’occasion
     linkLabel: Voir les instruments
     linkUrl: /occasions
