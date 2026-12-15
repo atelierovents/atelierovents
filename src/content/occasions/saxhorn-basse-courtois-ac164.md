@@ -1,7 +1,7 @@
 ---
-numero_serie: "12705"
 title: Saxhorn basse Courtois AC164
-prix: 1500
+numero_serie: "12705"
+prix: 1600
 etat: Bon état
 photo: /images/uploads/saxhorn-basse-courtois-ac164-12705-1.webp
 galerie:
