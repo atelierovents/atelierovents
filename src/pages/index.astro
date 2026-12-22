@@ -41,7 +41,10 @@ const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
           )}
         </div>
         {section.image && (
-          <div class:list={[reversed && 'md:order-1']}>
+          // Sur mobile la photo passe avant le texte ; à partir de md on
+          // retrouve l’alternance (photo à droite, ou à gauche pour les
+          // sections inversées).
+          <div class:list={['order-first', reversed ? 'md:order-1' : 'md:order-none']}>
             <img
               src={section.image}
               alt={section.imageAlt ?? section.heading}
