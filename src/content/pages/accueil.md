@@ -1,7 +1,7 @@
 ---
 title: Spécialiste des instruments à vent
 subtitle: ""
-tagline: Clairvaux d’Aveyron
+tagline: Redonner souffle et justesse à vos cuivres et à vos bois.
 sections:
   - heading: Réparation et entretien
     text: Le cœur de notre métier, c’est l’entretien et la réparation de vos
