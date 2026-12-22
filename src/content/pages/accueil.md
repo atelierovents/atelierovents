@@ -21,9 +21,8 @@ sections:
     imageAlt: Détail de la mécanique du saxhorn basse Courtois AC164
     linkLabel: Voir les instruments
     linkUrl: /occasions
-location:
-  title: Location d’instruments
-  text: Un instrument pour l’année scolaire, un remplacement avant un concert, ou l’essai d’un modèle avant de l’acheter.
-  linkLabel: Voir les instruments de location
-  linkUrl: /location
+  - heading: Location d’instruments
+    text: Un instrument pour l’année scolaire, un remplacement avant un concert, ou l’essai d’un modèle avant de l’acheter.
+    linkLabel: Voir les instruments de location
+    linkUrl: /location
 ---
