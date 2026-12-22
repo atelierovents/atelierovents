@@ -46,7 +46,7 @@ collections:
                 name: "image"
                 widget: "image"
                 required: false
-                hint: "Sans photo, la section s’affiche en pleine largeur. Format conseillé : 3:4, 1200 px de large, WebP."
+                hint: "Sans photo, la section s’affiche en pleine largeur. Format conseillé : 16:9, 1600 × 900, WebP."
               - label: "Description de la photo"
                 name: "imageAlt"
                 widget: "string"
@@ -58,6 +58,32 @@ collections:
                 widget: "string"
                 required: false
                 hint: "Un chemin interne, par exemple /atelier, /occasions ou /contact."
+          - label: "Section Location (sur l’accueil)"
+            name: "location"
+            widget: "object"
+            required: false
+            collapsed: true
+            fields:
+              - label: "Titre"
+                name: "title"
+                widget: "string"
+                required: false
+                hint: "Vide : l’accueil reprend le titre de la page Location."
+              - label: "Texte"
+                name: "text"
+                widget: "text"
+                required: false
+                hint: "Une ligne vide sépare deux paragraphes. Vide : l’accueil reprend la phrase d’accroche de la page Location."
+              - label: "Bouton — texte"
+                name: "linkLabel"
+                widget: "string"
+                required: false
+                hint: "Par défaut : Voir les instruments de location."
+              - label: "Bouton — lien"
+                name: "linkUrl"
+                widget: "string"
+                required: false
+                hint: "Par défaut : /location."
 
       - name: "atelier"
         label: "Atelier"
@@ -86,7 +112,7 @@ collections:
                 name: "photo"
                 widget: "image"
                 required: false
-                hint: "Facultative. 3:4, 1200 px de large, WebP."
+                hint: "Facultative. 16:9, 1600 × 900, WebP."
               - label: "Description de la photo"
                 name: "photoAlt"
                 widget: "string"
@@ -104,7 +130,7 @@ collections:
                 name: "photo"
                 widget: "image"
                 required: false
-                hint: "Facultative. 3:4, 1200 px de large, WebP."
+                hint: "Facultative. 16:9, 1600 × 900, WebP."
               - label: "Description de la photo"
                 name: "photoAlt"
                 widget: "string"

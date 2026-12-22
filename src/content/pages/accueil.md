@@ -9,15 +9,21 @@ sections:
       révision annuelle, la restauration d’un instrument ancien, nous mettrons
       notre savoir-faire et notre passion à votre service afin de répondre au
       mieux à vos attentes.
-    imageAlt: L’atelier de réparation
+    image: /images/uploads/accueil-atelier.webp
+    imageAlt: Soudure d’un instrument en cuivre au chalumeau
     linkLabel: Découvrir l’atelier
     linkUrl: /atelier
   - heading: Instruments d’occasion
     text: Découvrez des instruments d’occasion fraîchement révisés et prêts à jouer.
       Venez essayer et trouver celui qui accompagnera vos prochaines aventures
       musicales.
-    image: /images/uploads/saxhorn-basse-courtois-ac164-12705-3.webp
-    imageAlt: Instruments d’occasion
+    image: /images/uploads/accueil-occasions.webp
+    imageAlt: Détail de la mécanique du saxhorn basse Courtois AC164
     linkLabel: Voir les instruments
     linkUrl: /occasions
+location:
+  title: Location d’instruments
+  text: Un instrument pour l’année scolaire, un remplacement avant un concert, ou l’essai d’un modèle avant de l’acheter.
+  linkLabel: Voir les instruments de location
+  linkUrl: /location
 ---

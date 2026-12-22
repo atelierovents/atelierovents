@@ -34,6 +34,14 @@ const pages = defineCollection({
     // Frais de dossier affichés dans le bandeau « L’essentiel » de la location.
     frais: z.number().optional(),
     sections: z.array(homeSection).optional(),
+    // Section Location affichée sur l’accueil, modifiable depuis la fiche
+    // Accueil. Vide, l’accueil reprend le titre et la phrase de la page Location.
+    location: z.object({
+      title: z.string().optional(),
+      text: z.string().optional(),
+      linkLabel: z.string().optional(),
+      linkUrl: z.string().optional(),
+    }).optional(),
     bois: atelierBlock.optional(),
     cuivres: atelierBlock.optional(),
   }),

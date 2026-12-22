@@ -11,6 +11,14 @@ const { title, subtitle, tagline, sections = [] } = entry.data;
 // modifiables depuis l’admin.
 const locationPage = await getEntry('pages', 'location');
 
+// La section Location de l’accueil est modifiable depuis la fiche Accueil.
+// Laissée vide, elle reprend le titre et la phrase de la page Location.
+const accueilLocation = entry.data.location;
+const locationTitle = accueilLocation?.title?.trim() || locationPage?.data.title;
+const locationText = accueilLocation?.text?.trim() || locationPage?.data.tagline;
+const locationLabel = accueilLocation?.linkLabel?.trim() || 'Voir les instruments de location';
+const locationUrl = accueilLocation?.linkUrl?.trim() || '/location';
+
 /** Une ligne vide sépare deux paragraphes dans le champ « Texte » de l’admin. */
 const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
 ---
@@ -49,7 +57,7 @@ const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
             <img
               src={section.image}
               alt={section.imageAlt ?? section.heading}
-              class="rounded-lg shadow-md w-full h-64 object-cover"
+              class="rounded-lg shadow-md w-full aspect-[16/9] object-cover"
               loading="lazy"
             />
           </div>
@@ -58,23 +66,23 @@ const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
     );
   })}
 
-  <!-- Location : présentation de l’offre, sans la liste des instruments.
-       Même gabarit que la section « L’atelier » : pas de photo, donc pleine
-       largeur de texte, titre, paragraphe et bouton. -->
-  {locationPage && (
+  <!-- Location : présenté sur l’accueil, détail sur la page Location. -->
+  {(locationTitle || locationText) && (
     <section class="mx-auto max-w-3xl px-4 py-12">
-      <h2 class="mb-4 text-2xl font-medium text-brand">{locationPage.data.title}</h2>
-      {locationPage.data.tagline && (
+      {locationTitle && <h2 class="mb-4 text-2xl font-medium text-brand">{locationTitle}</h2>}
+      {locationText && (
         <div class="mb-6 space-y-3 text-stone-600">
-          <p>{locationPage.data.tagline}</p>
+          {paragraphs(locationText).map((paragraph) => <p>{paragraph}</p>)}
         </div>
       )}
-      <a
-        href="/location"
-        class="inline-block rounded-lg bg-brand px-6 py-3 font-medium text-white transition hover:bg-brand-dark"
-      >
-        Voir les instruments de location
-      </a>
+      {locationLabel && locationUrl && (
+        <a
+          href={locationUrl}
+          class="inline-block rounded-lg bg-brand px-6 py-3 font-medium text-white transition hover:bg-brand-dark"
+        >
+          {locationLabel}
+        </a>
+      )}
     </section>
   )}
 
