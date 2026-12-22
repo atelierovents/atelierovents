@@ -1,6 +1,8 @@
 ---
 title: Spécialiste des instruments à vent
-subtitle: Entretien et réparation d’instruments à vent, cuivres et bois, vente d’occasion et location, à Clairvaux-d’Aveyron. Atelier Ô Vents, sur rendez-vous.
+subtitle: Entretien et réparation d’instruments à vent, cuivres et bois, vente
+  d’occasion et location, à Clairvaux-d’Aveyron. Atelier Ô Vents, sur
+  rendez-vous.
 tagline: Redonner souffle et justesse à vos cuivres et à vos bois.
 sections:
   - heading: Réparation et entretien
@@ -22,7 +24,9 @@ sections:
     linkLabel: Voir les instruments
     linkUrl: /occasions
   - heading: Location d’instruments
-    text: Un instrument pour l’année scolaire, un remplacement avant un concert, ou l’essai d’un modèle avant de l’acheter.
+    text: Un instrument pour l’année scolaire, un remplacement avant un concert, ou
+      l’essai d’un modèle avant de l’acheter.
     linkLabel: Voir les instruments de location
     linkUrl: /location
+    image: /images/uploads/flute-yamaha-yfl-281-726752p-1.webp
 ---
