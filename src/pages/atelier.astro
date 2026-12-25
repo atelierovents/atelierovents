@@ -32,7 +32,7 @@ const cuivresHtml = await toHtml(cuivres?.body);
     {bois && (
       <div class="bg-white rounded-lg shadow-md overflow-hidden">
         {bois.photo && (
-          <img src={bois.photo} alt={bois.photoAlt ?? ''} class="w-full aspect-[16/9] object-cover" />
+          <img src={bois.photo} alt={bois.photoAlt ?? ''} class="w-full aspect-[3/2] object-cover" />
         )}
         <div class="p-6">
           <h2 class="text-2xl font-medium text-brand mb-1">{bois.title}</h2>
@@ -45,7 +45,7 @@ const cuivresHtml = await toHtml(cuivres?.body);
     {cuivres && (
       <div class="bg-white rounded-lg shadow-md overflow-hidden">
         {cuivres.photo && (
-          <img src={cuivres.photo} alt={cuivres.photoAlt ?? ''} class="w-full aspect-[16/9] object-cover" />
+          <img src={cuivres.photo} alt={cuivres.photoAlt ?? ''} class="w-full aspect-[3/2] object-cover" />
         )}
         <div class="p-6">
           <h2 class="text-2xl font-medium text-brand mb-1">{cuivres.title}</h2>

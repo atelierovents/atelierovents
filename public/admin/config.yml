@@ -46,7 +46,7 @@ collections:
                 name: "image"
                 widget: "image"
                 required: false
-                hint: "Sans photo, la section s’affiche en pleine largeur. Format conseillé : 16:9, 1600 × 900, WebP."
+                hint: "Sans photo, la section s’affiche en pleine largeur. Format conseillé : 3:2, 1200 × 800, WebP."
               - label: "Description de la photo"
                 name: "imageAlt"
                 widget: "string"
@@ -85,7 +85,7 @@ collections:
                 name: "photo"
                 widget: "image"
                 required: false
-                hint: "Facultative. 16:9, 1600 × 900, WebP."
+                hint: "Facultative. 3:2, 1200 × 800, WebP."
               - label: "Description de la photo"
                 name: "photoAlt"
                 widget: "string"
@@ -103,7 +103,7 @@ collections:
                 name: "photo"
                 widget: "image"
                 required: false
-                hint: "Facultative. 16:9, 1600 × 900, WebP."
+                hint: "Facultative. 3:2, 1200 × 800, WebP."
               - label: "Description de la photo"
                 name: "photoAlt"
                 widget: "string"

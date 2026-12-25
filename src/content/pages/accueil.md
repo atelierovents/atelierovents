@@ -12,7 +12,7 @@ sections:
       notre savoir-faire et notre passion à votre service afin de répondre au
       mieux à vos attentes.
     image: /images/uploads/p1030671.webp
-    imageAlt: Soudure d’un instrument en cuivre au chalumeau
+    imageAlt: Les outils de l’atelier
     linkLabel: Découvrir l’atelier
     linkUrl: /atelier
   - heading: Instruments d’occasion
@@ -29,4 +29,5 @@ sections:
     linkLabel: Voir les instruments de location
     linkUrl: /location
     image: /images/uploads/p1030626.webp
+    imageAlt: Flûte traversière dans son étui
 ---
