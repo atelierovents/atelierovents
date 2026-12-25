@@ -19,7 +19,7 @@ bois:
     - **Réparations** : débosselage, brasure à l’argent et à l’étain, reprise des cheminées
 
     - **Restauration** : polissage
-  photo: /images/uploads/atelier-bois.webp
+  photo: /images/uploads/wk3a2145.webp
   photoAlt: Clefs d’un saxophone
 cuivres:
   title: Les cuivres
@@ -35,6 +35,6 @@ cuivres:
     - **Réparations** : débosselage, brasure à l’argent et à l’étain
 
     - **Restauration** : avivage des allonges, dévernissage, polissage
-  photo: /images/uploads/atelier-cuivres.webp
+  photo: /images/uploads/wk3a2174.webp
   photoAlt: Soudure d’un instrument en cuivre au chalumeau
 ---
