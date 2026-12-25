@@ -156,18 +156,6 @@ collections:
             widget: "text"
             required: false
           - { label: "Frais de dossier (€)", name: "frais", widget: "number", required: false, hint: "Affiché dans le bandeau « L’essentiel »." }
-          - { label: "Conditions", name: "body", widget: "markdown", required: false }
-
-      - name: "conditions-location"
-        label: "Conditions générales de location"
-        file: "src/content/pages/conditions-location.md"
-        fields:
-          - { label: "Titre", name: "title", widget: "string" }
-          - label: "Phrase d'accroche"
-            name: "tagline"
-            widget: "text"
-            required: false
-          - { label: "Contenu", name: "body", widget: "markdown", required: false }
 
       - name: "confidentialite"
         label: "Politique de confidentialité"
@@ -246,4 +234,4 @@ collections:
         widget: "boolean"
         default: true
         required: false
-        hint: "Décocher quand l’instrument est loué : il reste listé, avec le badge « Loué »."
+        hint: "Décocher quand l’instrument est loué : il est masqué sur la page Location."

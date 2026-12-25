@@ -6,19 +6,17 @@ import { getCollection, getEntry } from 'astro:content';
 const entry = await getEntry('pages', 'location');
 const { title, tagline, frais } = entry.data;
 
-// Un instrument loué reste au catalogue, avec son badge : la flotte bouge peu
-// et le visiteur comprend qu’il peut se renseigner pour le suivant.
-const instruments = (await getCollection('locations')).sort((a, b) => {
-  const dispo = Number(b.data.disponible !== false) - Number(a.data.disponible !== false);
-  return dispo !== 0 ? dispo : a.data.title.localeCompare(b.data.title, 'fr');
-});
-const libres = instruments.filter((i) => i.data.disponible !== false).length;
+// Seuls les instruments disponibles sont affichés : un instrument loué reste
+// au catalogue (disponible: false) et réapparaît quand il revient.
+const instruments = (await getCollection('locations'))
+  .filter((i) => i.data.disponible !== false)
+  .sort((a, b) => a.data.title.localeCompare(b.data.title, 'fr'));
+const libres = instruments.length;
 
-// Les trois chiffres qui décident, alignés sous le tableau.
+// Les deux chiffres qui décident, alignés sous le tableau.
 const essentiel = [
   { titre: 'Mensuel', texte: 'Sans engagement de durée.' },
   { titre: frais ? `${frais} € de frais` : 'Frais de dossier', texte: 'Au début de chaque contrat.' },
-  { titre: 'Caution', texte: 'Un chèque de la valeur de l’instrument, non encaissé.' },
 ];
 ---
 
@@ -30,19 +28,16 @@ const essentiel = [
     <h2 class="text-2xl font-medium text-brand mb-1">Les instruments</h2>
     <p class="text-stone-600 mb-6">
       {libres === 0
-        ? 'Aucun instrument libre en ce moment — écrivez-nous pour connaître les prochains retours.'
+        ? 'Aucun instrument disponible en ce moment — écrivez-nous pour connaître les prochains retours.'
         : libres === 1
           ? 'Un instrument disponible aujourd’hui.'
           : `${libres} instruments disponibles aujourd’hui.`}
     </p>
 
-    {instruments.length === 0 ? (
-      <p class="text-stone-500">Aucun instrument en location pour le moment.</p>
-    ) : (
+    {instruments.length > 0 && (
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {instruments.map((instrument) => {
-          const { title: nom, mensualite, disponible, photo } = instrument.data;
-          const libre = disponible !== false;
+          const { title: nom, mensualite, photo } = instrument.data;
           return (
             <div class="flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-white">
               {photo ? (
@@ -64,11 +59,8 @@ const essentiel = [
                   {mensualite ? `${mensualite} € / mois` : 'sur demande'}
                 </p>
                 <p class="mt-3">
-                  <span class:list={[
-                    'inline-block rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider',
-                    libre ? 'bg-gold-50 text-gold-dark' : 'bg-stone-200 text-stone-600'
-                  ]}>
-                    {libre ? 'Disponible' : 'Loué'}
+                  <span class="inline-block rounded-full bg-gold-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-dark">
+                    Disponible
                   </span>
                 </p>
               </div>
@@ -83,9 +75,9 @@ const essentiel = [
     </a>
   </section>
 
-  <!-- L’essentiel en trois chiffres, puis le détail ailleurs. -->
+  <!-- L’essentiel en deux chiffres. -->
   <section class="max-w-5xl mx-auto px-4 pb-16">
-    <div class="grid gap-4 rounded-lg border border-gold-100 bg-gold-50 p-6 sm:grid-cols-3">
+    <div class="grid gap-4 rounded-lg border border-gold-100 bg-gold-50 p-6 sm:grid-cols-2">
       {essentiel.map((item) => (
         <div>
           <p class="text-lg font-medium text-brand">{item.titre}</p>
@@ -98,10 +90,6 @@ const essentiel = [
       <p>
         Vous choisissez un instrument, nous le réglons et le vérifions à l’atelier,
         vous repartez avec — contrat et état des lieux signés.
-      </p>
-      <p class="mt-4 text-sm text-stone-500">
-        Durée, caution, entretien, retour : le détail est dans les
-        <a href="/conditions-location" class="text-gold-dark hover:underline">conditions générales de location</a>.
       </p>
     </div>
   </section>
