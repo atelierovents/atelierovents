@@ -36,6 +36,8 @@ const pages = defineCollection({
       titre: z.string(),
       texte: z.string().optional(),
     })).optional(),
+    // Phrase affichée sous le bandeau « L’essentiel ».
+    phrase_finale: z.string().optional(),
     sections: z.array(homeSection).optional(),
     bois: atelierBlock.optional(),
     cuivres: atelierBlock.optional(),

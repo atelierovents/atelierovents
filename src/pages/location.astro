@@ -4,7 +4,10 @@ import PageHeader from '../components/PageHeader.astro';
 import { getCollection, getEntry } from 'astro:content';
 
 const entry = await getEntry('pages', 'location');
-const { title, tagline, essentiel = [] } = entry.data;
+const { title, tagline, essentiel = [], phrase_finale } = entry.data;
+
+/** Une ligne vide sépare deux paragraphes. */
+const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
 
 // Seuls les instruments disponibles sont affichés : un instrument loué reste
 // au catalogue (disponible: false) et réapparaît quand il revient.
@@ -83,11 +86,10 @@ const libres = instruments.length;
       </div>
     )}
 
-    <div class="mt-8 max-w-3xl text-stone-600">
-      <p>
-        Vous choisissez un instrument, nous le réglons et le vérifions à l’atelier,
-        vous repartez avec — contrat et état des lieux signés.
-      </p>
-    </div>
+    {phrase_finale && (
+      <div class="mt-8 max-w-3xl space-y-3 text-stone-600">
+        {paragraphs(phrase_finale).map((paragraph) => <p>{paragraph}</p>)}
+      </div>
+    )}
   </section>
 </Layout>

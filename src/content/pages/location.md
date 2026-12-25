@@ -6,4 +6,5 @@ essentiel:
     texte: Sans engagement de durée.
   - titre: 30 € de frais
     texte: Au début de chaque contrat. Réglage annuel de l’instrument compris.
+phrase_finale: Vous choisissez un instrument, nous le réglons et le vérifions à l’atelier, vous repartez avec — contrat et état des lieux signés.
 ---

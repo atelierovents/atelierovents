@@ -167,6 +167,11 @@ collections:
                 name: "texte"
                 widget: "text"
                 required: false
+          - label: "Phrase finale (bas de page)"
+            name: "phrase_finale"
+            widget: "text"
+            required: false
+            hint: "Affichée sous le bandeau « L’essentiel ». Une ligne vide sépare deux paragraphes. Vide : le paragraphe n’est pas affiché."
 
       - name: "confidentialite"
         label: "Politique de confidentialité"
