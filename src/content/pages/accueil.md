@@ -11,7 +11,7 @@ sections:
       révision annuelle, la restauration d’un instrument ancien, nous mettrons
       notre savoir-faire et notre passion à votre service afin de répondre au
       mieux à vos attentes.
-    image: /images/uploads/p1030671.webp
+    image: /images/uploads/accueil-atelier.webp
     imageAlt: Les outils de l’atelier
     linkLabel: Découvrir l’atelier
     linkUrl: /atelier
@@ -19,7 +19,7 @@ sections:
     text: Découvrez des instruments d’occasion fraîchement révisés et prêts à jouer.
       Venez essayer et trouver celui qui accompagnera vos prochaines aventures
       musicales.
-    image: /images/uploads/p1030649_01.webp
+    image: /images/uploads/accueil-occasions.webp
     imageAlt: Détail de la mécanique du saxhorn basse Courtois AC164
     linkLabel: Voir les instruments
     linkUrl: /occasions
@@ -28,6 +28,6 @@ sections:
       l’essai d’un modèle avant de l’acheter.
     linkLabel: Voir les instruments de location
     linkUrl: /location
-    image: /images/uploads/p1030626.webp
+    image: /images/uploads/accueil-location.webp
     imageAlt: Flûte traversière dans son étui
 ---
