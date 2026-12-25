@@ -30,7 +30,7 @@ cuivres:
 
     * **Réparations** : débosselage, brasure à l’argent et à l’étain, déblocage des coulisses, remise en état des coulisses de trombone
 
-    * **Restauration** : avivage des allonges, étanchéïté des coulisses, dévernissage, polissage
+    * **Restauration** : avivage des allonges, étanchéité des coulisses, dévernissage, polissage
   photo: /images/uploads/atelier-cuivres.webp
   photoAlt: Soudure d’une trompette au chalumeau
 ---
