@@ -155,7 +155,18 @@ collections:
             name: "tagline"
             widget: "text"
             required: false
-          - { label: "Frais de dossier (€)", name: "frais", widget: "number", required: false, hint: "Affiché dans le bandeau « L’essentiel »." }
+          - label: "L’essentiel (bandeau sous les instruments)"
+            name: "essentiel"
+            widget: "list"
+            required: false
+            summary: "{{fields.titre}}"
+            hint: "Chaque ligne s’affiche dans le bandeau doré sous les instruments : un titre court et un texte."
+            fields:
+              - { label: "Titre", name: "titre", widget: "string" }
+              - label: "Texte"
+                name: "texte"
+                widget: "text"
+                required: false
 
       - name: "confidentialite"
         label: "Politique de confidentialité"
