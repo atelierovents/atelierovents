@@ -5,7 +5,7 @@ import { getCollection, getEntry } from 'astro:content';
 import { instrumentSlugs } from '../lib/instrument-slug';
 
 const entry = await getEntry('pages', 'occasions');
-const { title, subtitle, tagline } = entry.data;
+const { title, seo_title, subtitle, tagline } = entry.data;
 const { Content } = await entry.render();
 
 const all = await getCollection('occasions');
@@ -16,7 +16,7 @@ const slugs = instrumentSlugs(all);
 const instruments = all.filter((instrument) => instrument.data.vendu !== true);
 ---
 
-<Layout title={title} description={subtitle || tagline}>
+<Layout title={title} seoTitle={seo_title} description={subtitle || tagline}>
   <PageHeader title={title} tagline={tagline} />
 
   <!-- Introduction de la page, rédigée depuis l’admin (Decap).

@@ -4,14 +4,14 @@ import PageHeader from '../components/PageHeader.astro';
 import { getEntry } from 'astro:content';
 
 const entry = await getEntry('pages', 'accueil');
-const { title, subtitle, tagline, sections = [] } = entry.data;
+const { title, seo_title, subtitle, tagline, sections = [] } = entry.data;
 
 
 /** Une ligne vide sépare deux paragraphes dans le champ « Texte » de l’admin. */
 const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
 ---
 
-<Layout title={title} description={subtitle || tagline}>
+<Layout title={title} seoTitle={seo_title} description={subtitle || tagline}>
   <PageHeader title={title} tagline={tagline} />
 
   <!-- Sections alternées : texte d’un côté, photo de l’autre.

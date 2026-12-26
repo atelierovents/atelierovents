@@ -1,18 +1,56 @@
 ---
 import Header from './Header.astro';
 import Footer from './Footer.astro';
+import { site } from '../lib/site';
+import { localBusinessSchema } from '../lib/schema';
 import '../styles/global.css';
 
 interface Props {
   title: string;
+  /** Titre complet pour l’onglet et les résultats Google. Sinon : title + le nom du site. */
+  seoTitle?: string;
   description?: string;
+  /** Image de partage ; par défaut l’image de l’atelier. */
+  image?: string;
+  imageAlt?: string;
+  /** Page à ne pas indexer (404). */
+  noindex?: boolean;
+  /** Données structurées supplémentaires, ajoutées au graphe avec l’atelier. */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
-const { title, description } = Astro.props;
+const {
+  title,
+  seoTitle,
+  description,
+  image,
+  imageAlt,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
 
 // Les champs « description » du CMS peuvent être vidés : une balise meta vide
 // n’apporte rien à Google et laisse la place à un extrait aléatoire.
 const metaDescription =
-  (description ?? '').trim() || "Atelier de réparation d’instruments à vent";
+  (description ?? '').trim() ||
+  'Réparation et entretien d’instruments à vent à Clairvaux-d’Aveyron';
+
+const siteOrigin = Astro.site ?? site.url;
+const pageTitle = (seoTitle ?? '').trim() || `${title} — ${site.name}`;
+const canonical = new URL(Astro.url.pathname, siteOrigin);
+const shareImage = new URL(image ?? '/images/og-atelier-ovents.jpg', siteOrigin);
+const shareImageAlt =
+  (imageAlt ?? '').trim() || 'Outils de l’atelier Ô Vents';
+
+// Un seul graphe : l’atelier sur toutes les pages, plus les nœuds propres à
+// la page (un Product sur une fiche d’occasion).
+const extraJsonLd = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [localBusinessSchema(), ...extraJsonLd],
+};
+// Le contenu est de notre cru, mais on neutralise une éventuelle balise
+// fermante pour ne jamais casser le script JSON-LD.
+const structuredDataJson = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -21,10 +59,29 @@ const metaDescription =
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={metaDescription} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    {!noindex && <link rel="canonical" href={canonical.href} />}
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#003c50" />
+
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={metaDescription} />
+    {!noindex && <meta property="og:url" content={canonical.href} />}
+    <meta property="og:image" content={shareImage.href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={shareImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={metaDescription} />
+    <meta name="twitter:image" content={shareImage.href} />
+
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <title>{title} — Atelier Ô Vents</title>
+    <title>{pageTitle}</title>
+    <script type="application/ld+json" set:html={structuredDataJson} />
   </head>
   <body class="min-h-screen flex flex-col bg-stone-50 text-stone-800">
     <Header />

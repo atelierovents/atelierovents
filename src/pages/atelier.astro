@@ -5,7 +5,7 @@ import { getEntry } from 'astro:content';
 import { createMarkdownProcessor } from '@astrojs/markdown-remark';
 
 const main = await getEntry('pages', 'atelier');
-const { title, subtitle, tagline, bois, cuivres } = main.data;
+const { title, seo_title, subtitle, tagline, bois, cuivres } = main.data;
 const { Content: MainContent } = await main.render();
 
 // Les blocs Bois et Cuivres sont désormais des champs de la page : un seul écran
@@ -17,7 +17,7 @@ const boisHtml = await toHtml(bois?.body);
 const cuivresHtml = await toHtml(cuivres?.body);
 ---
 
-<Layout title={title} description={subtitle || tagline}>
+<Layout title={title} seoTitle={seo_title} description={subtitle || tagline}>
   <PageHeader title={title} tagline={tagline} />
 
   <!-- Introduction -->

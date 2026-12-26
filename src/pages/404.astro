@@ -1,0 +1,40 @@
+---
+import Layout from '../components/Layout.astro';
+import PageHeader from '../components/PageHeader.astro';
+---
+
+<Layout
+  title="Page introuvable"
+  description="Cette page n’existe pas ou n’existe plus."
+  noindex
+>
+  <PageHeader
+    title="Page introuvable"
+    tagline="Cette adresse n’existe pas ou n’existe plus. Elle a peut-être été déplacée."
+    compact
+  />
+
+  <section class="mx-auto max-w-3xl px-4 pb-20 text-center">
+    <div class="flex flex-wrap justify-center gap-3">
+      <a
+        href="/"
+        class="rounded-lg bg-brand px-6 py-3 font-medium text-white transition hover:bg-brand-dark"
+      >
+        Retour à l’accueil
+      </a>
+      <a
+        href="/contact"
+        class="rounded-lg border border-brand/30 px-6 py-3 font-medium text-brand transition hover:bg-brand-50"
+      >
+        Nous contacter
+      </a>
+    </div>
+
+    <p class="mt-8 text-stone-600">
+      Vous cherchez un instrument ?
+      <a href="/occasions" class="font-medium text-gold-dark hover:underline">Occasions</a>
+      ou
+      <a href="/location" class="font-medium text-gold-dark hover:underline">Location</a>.
+    </p>
+  </section>
+</Layout>

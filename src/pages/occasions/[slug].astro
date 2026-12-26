@@ -3,6 +3,8 @@ import Layout from '../../components/Layout.astro';
 import PhotoGallery from '../../components/PhotoGallery.astro';
 import { getCollection, render } from 'astro:content';
 import { instrumentSlugs } from '../../lib/instrument-slug';
+import { productSchema } from '../../lib/schema';
+import { site } from '../../lib/site';
 
 export async function getStaticPaths() {
   const instruments = await getCollection('occasions');
@@ -25,9 +27,31 @@ const photos = [
   ...(galerie ?? []).map((item) => (typeof item === 'string' ? item : item.image)),
 ].filter((src): src is string => Boolean(src));
 
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const details = [
+  etat?.toLowerCase(),
+  vendu ? 'vendu' : prix ? `${prix} €` : null,
+].filter(Boolean).join(' · ');
+const metaDescription = `${title} d’occasion${details ? ` — ${details}` : ''}. Révisé à l’Atelier Ô Vents, à Clairvaux-d’Aveyron.`;
+
+const structuredData = productSchema({
+  name: title,
+  description: instrument.body,
+  images: photos,
+  url: canonical,
+  price: prix,
+  sold: vendu,
+  sku: numero_serie,
+});
+
 ---
 
-<Layout title={title} description={`${title} — ${etat ?? ''}`}>
+<Layout
+  title={title}
+  seoTitle={`${title} d’occasion — ${site.name}`}
+  description={metaDescription}
+  jsonLd={structuredData}
+>
   <!-- Deux colonnes sur grand écran : la galerie à gauche, la fiche à droite.
        En portrait, une seule colonne donnerait une image de 900 px de haut,
        qui écrase le reste de la page. Sur mobile, la pile reste dans l’ordre

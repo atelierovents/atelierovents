@@ -1,5 +1,6 @@
 ---
 title: Spécialiste des instruments à vent
+seo_title: Atelier Ô Vents — Réparation d’instruments à vent à Clairvaux-d’Aveyron
 subtitle: Entretien et réparation d’instruments à vent, cuivres et bois, vente
   d’occasion et location, à Clairvaux-d’Aveyron. Atelier Ô Vents, sur
   rendez-vous.

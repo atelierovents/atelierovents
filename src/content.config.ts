@@ -28,6 +28,9 @@ const pages = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
   schema: z.object({
     title: z.string(),
+    // Titre pour l’onglet et les résultats Google. Vide : le titre de la page
+    // est suivi de « — Atelier Ô Vents ». Le titre affiché reste `title`.
+    seo_title: z.string().optional(),
     subtitle: z.string().optional(),
     // Phrase d’accroche facultative, affichée sous le filet du bandeau.
     tagline: z.string().optional(),

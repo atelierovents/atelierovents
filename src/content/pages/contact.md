@@ -1,5 +1,6 @@
 ---
 title: Contact
+seo_title: Contact — Atelier Ô Vents à Clairvaux-d’Aveyron
 tagline: Une question, une demande particulière ? Laissez-nous votre message,
   nous ferons de notre mieux pour vous répondre dans les plus brefs délais.
 ---

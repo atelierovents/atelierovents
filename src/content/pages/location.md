@@ -1,5 +1,6 @@
 ---
 title: Location d’instruments
+seo_title: Location d’instruments à Clairvaux-d’Aveyron — Atelier Ô Vents
 tagline: Un instrument pour l’année scolaire, un remplacement avant un concert,
   ou l’essai d’un modèle avant de l’acheter.
 essentiel:

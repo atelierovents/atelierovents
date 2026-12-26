@@ -1,5 +1,6 @@
 ---
 title: L’entretien et la réparation
+seo_title: Réparation et entretien d’instruments à vent à Clairvaux-d’Aveyron
 subtitle: ""
 tagline: Nous sommes à votre écoute pour tous travaux d’entretien et de
   réparation des cuivres (trompette, cor, trombone, tuba) et des bois (flûte,
