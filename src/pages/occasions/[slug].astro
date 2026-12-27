@@ -1,7 +1,7 @@
 ---
 import Layout from '../../components/Layout.astro';
 import PhotoGallery from '../../components/PhotoGallery.astro';
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import { instrumentSlugs } from '../../lib/instrument-slug';
 import { productSchema } from '../../lib/schema';
 import { site } from '../../lib/site';
@@ -18,6 +18,11 @@ export async function getStaticPaths() {
 const { instrument } = Astro.props;
 const { title, prix, etat, vendu, photo, galerie, numero_serie } = instrument.data;
 const { Content } = await render(instrument);
+
+// La mention de garantie est une politique commune aux occasions : elle vit
+// sur la page Occasions et non sur chaque fiche.
+const occasionsPage = await getEntry('pages', 'occasions');
+const garantie = occasionsPage?.data.garantie?.trim();
 
 // La photo principale ouvre le carrousel, la galerie suit. L’admin écrit une
 // simple liste de chemins ; les objets { image: … } restent acceptés pour ne
@@ -82,6 +87,18 @@ const structuredData = productSchema({
           )}
           {etat && <span class="text-stone-500">{etat}</span>}
         </div>
+
+        {garantie && !vendu && (
+          <p class="mb-6 flex items-center gap-2.5 text-sm font-medium text-brand">
+            <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold-50 text-gold-dark">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </span>
+            {garantie}
+          </p>
+        )}
 
         <div class="prose mb-8">
           <Content />

@@ -34,6 +34,8 @@ const pages = defineCollection({
     subtitle: z.string().optional(),
     // Phrase d’accroche facultative, affichée sous le filet du bandeau.
     tagline: z.string().optional(),
+    // Mention courte de garantie affichée sur les fiches d’occasion.
+    garantie: z.string().optional(),
     // L’essentiel (bandeau doré de la location) : une ligne par titre + texte.
     essentiel: z.array(z.object({
       titre: z.string(),

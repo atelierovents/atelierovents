@@ -139,6 +139,11 @@ collections:
             widget: "text"
             required: false
             hint: "Facultative. S’affiche sous un filet doré ; plusieurs lignes possibles."
+          - label: "Mention de garantie"
+            name: "garantie"
+            widget: "string"
+            required: false
+            hint: "Affichée sur chaque fiche d’occasion, sous le prix et l’état. Exemple : « Garantie atelier 6 mois incluse ». Vide : aucune mention."
       - name: "contact"
         label: "Contact"
         file: "src/content/pages/contact.md"
