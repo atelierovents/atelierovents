@@ -9,11 +9,6 @@ const entry = await getEntry('pages', 'occasions');
 const { title, seo_title, subtitle, tagline } = entry.data;
 const { Content } = await entry.render();
 
-// Les conditions affichées dans le renvoi vers la location viennent de la page
-// Location : une seule liste à modifier dans l’admin, visible sur les deux pages.
-const locationEntry = await getEntry('pages', 'location');
-const essentiel = locationEntry.data.essentiel ?? [];
-
 const all = await getCollection('occasions');
 // Les adresses se calculent sur la collection complète : une fiche vendue et
 // une fiche disponible portant le même nom doivent obtenir le même suffixe ici
@@ -68,14 +63,18 @@ const instruments = all.filter((instrument) => instrument.data.vendu !== true);
     )}
   </section>
 
-  <!-- Renvoi vers la location : celui qui cherche un instrument à l’année ne
-       pense pas toujours à regarder du côté des ventes, et inversement. -->
-  <RentalBlock essentiel={essentiel}>
+  <!-- Renvoi vers la location : même mise en page que le bas de la page
+       Location (filet, deux colonnes, filets dorés), mais son propre contenu. -->
+  <RentalBlock>
     <p class="max-w-xl text-lg leading-relaxed text-stone-600">
       Vous cherchez plutôt à louer ?
     </p>
     <a href="/location" class="mt-8 inline-block rounded-lg bg-brand px-6 py-3 font-medium text-white transition hover:bg-brand-dark">
       Voir les instruments en location
     </a>
+    <div slot="aside" class="border-l-2 border-gold pl-5">
+      <p class="text-lg font-medium text-brand">Location mensuelle</p>
+      <p class="mt-1 text-sm leading-relaxed text-stone-600">Sans engagement.</p>
+    </div>
   </RentalBlock>
 </Layout>

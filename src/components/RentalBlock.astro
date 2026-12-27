@@ -1,14 +1,9 @@
 ---
 /**
- * Bas de la page Location et renvoi vers la location de la page Occasions :
- * même mise en page dans les deux cas. Le contenu de gauche (phrase et bouton)
- * vient de la page, les conditions de location sont passées en propriété.
+ * Mise en page commune au bas de la page Location et au renvoi vers la
+ * location de la page Occasions : filet, deux colonnes, filets dorés sur la
+ * colonne de droite. Le contenu reste propre à chaque page, via les slots.
  */
-interface Props {
-  essentiel: { titre: string; texte?: string }[];
-}
-
-const { essentiel } = Astro.props;
 ---
 
 <section class="max-w-5xl mx-auto px-4 pb-16">
@@ -18,12 +13,7 @@ const { essentiel } = Astro.props;
     </div>
 
     <div class="grid content-start gap-6">
-      {essentiel.map((item) => (
-        <div class="border-l-2 border-gold pl-5">
-          <p class="text-lg font-medium text-brand">{item.titre}</p>
-          {item.texte && <p class="mt-1 text-sm leading-relaxed text-stone-600">{item.texte}</p>}
-        </div>
-      ))}
+      <slot name="aside" />
     </div>
   </div>
 </section>
