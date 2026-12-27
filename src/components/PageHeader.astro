@@ -18,9 +18,13 @@ interface Props {
 }
 
 const { title, tagline, compact = false } = Astro.props;
+
+// Un seul écart après la phrase d’accroche (5rem) sur toutes les pages qui en
+// ont une. Sans accroche, on conserve le rythme propre au bandeau.
+const bottomPadding = tagline ? 'pb-20' : compact ? 'pb-14' : 'pb-20';
 ---
 
-<section class:list={[compact ? 'py-14' : 'py-20']}>
+<section class:list={[compact ? 'pt-14' : 'pt-20', bottomPadding]}>
   <div class="mx-auto max-w-3xl px-4 text-center">
     <h1 class="text-balance text-4xl font-normal leading-tight text-brand sm:text-5xl">
       {title}
