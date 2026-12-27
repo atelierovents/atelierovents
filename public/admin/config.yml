@@ -83,7 +83,6 @@ collections:
             widget: "text"
             required: false
             hint: "Facultative. S’affiche sous un filet doré ; plusieurs lignes possibles."
-          - { label: "Contenu libre (facultatif, sous l’accroche)", name: "body", widget: "markdown", required: false }
           - label: "Carte — Les bois"
             name: "bois"
             widget: "object"
@@ -140,8 +139,6 @@ collections:
             widget: "text"
             required: false
             hint: "Facultative. S’affiche sous un filet doré ; plusieurs lignes possibles."
-          - { label: "Contenu", name: "body", widget: "markdown" }
-
       - name: "contact"
         label: "Contact"
         file: "src/content/pages/contact.md"
