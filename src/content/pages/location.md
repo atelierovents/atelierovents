@@ -6,8 +6,10 @@ tagline: Un instrument pour l’année scolaire, un remplacement avant un concer
 essentiel:
   - titre: Mensuel
     texte: Sans engagement de durée.
-  - titre: 30 € de frais
-    texte: Au début de chaque contrat. Réglage annuel de l’instrument compris.
+  - titre: Mise en service
+    texte: 30 € à l’ouverture du contrat.
+  - titre: Réglage annuel inclus
+    texte: Vérification et réglage à l’atelier chaque année.
 phrase_finale: Vous choisissez un instrument, nous le réglons et le vérifions à
   l’atelier, vous repartez avec.
 ---
