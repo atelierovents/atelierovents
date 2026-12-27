@@ -63,8 +63,8 @@ const instruments = all.filter((instrument) => instrument.data.vendu !== true);
     )}
   </section>
 
-  <!-- Renvoi vers la location : même mise en page que le bas de la page
-       Location (filet, deux colonnes, filets dorés), mais son propre contenu. -->
+  <!-- Renvoi vers la location : même traitement graphique que le bas de la
+       page Location (filet, typographie, bouton), sans la note de droite. -->
   <RentalBlock>
     <p class="max-w-xl text-lg leading-relaxed text-stone-600">
       Vous cherchez plutôt à louer ?
@@ -72,9 +72,5 @@ const instruments = all.filter((instrument) => instrument.data.vendu !== true);
     <a href="/location" class="mt-8 inline-block rounded-lg bg-brand px-6 py-3 font-medium text-white transition hover:bg-brand-dark">
       Voir les instruments en location
     </a>
-    <div slot="aside" class="border-l-2 border-gold pl-5">
-      <p class="text-lg font-medium text-brand">Location mensuelle</p>
-      <p class="mt-1 text-sm leading-relaxed text-stone-600">Sans engagement.</p>
-    </div>
   </RentalBlock>
 </Layout>
