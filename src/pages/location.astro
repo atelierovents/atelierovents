@@ -3,6 +3,7 @@ import Layout from '../components/Layout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import RentalBlock from '../components/RentalBlock.astro';
 import { getCollection, getEntry } from 'astro:content';
+import { instrumentSlugs } from '../lib/instrument-slug';
 
 const entry = await getEntry('pages', 'location');
 const { title, seo_title, tagline, essentiel = [], phrase_finale } = entry.data;
@@ -10,9 +11,13 @@ const { title, seo_title, tagline, essentiel = [], phrase_finale } = entry.data;
 /** Une ligne vide sépare deux paragraphes. */
 const paragraphs = (text: string) => text.split(/\n{2,}/).filter(Boolean);
 
-// Seuls les instruments disponibles sont affichés : un instrument loué reste
-// au catalogue (disponible: false) et réapparaît quand il revient.
-const instruments = (await getCollection('locations'))
+// Les adresses se calculent sur la collection complète, comme pour les
+// occasions : un instrument loué reste au catalogue et son adresse ne change
+// pas lorsqu’il redevient disponible. Seuls les instruments disponibles sont
+// ensuite affichés.
+const allLocations = await getCollection('locations');
+const slugs = instrumentSlugs(allLocations);
+const instruments = allLocations
   .filter((i) => i.data.disponible !== false)
   .sort((a, b) => a.data.title.localeCompare(b.data.title, 'fr'));
 
@@ -29,7 +34,7 @@ const instruments = (await getCollection('locations'))
         {instruments.map((instrument) => {
           const { title: nom, mensualite, photo } = instrument.data;
           return (
-            <div class="flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-white">
+            <a href={`/location/${slugs.get(instrument.id)}`} class="flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-white transition hover:shadow-md">
               {photo ? (
                 <img src={photo} alt={nom} loading="lazy" class="aspect-[3/4] w-full object-cover" />
               ) : (
@@ -49,7 +54,7 @@ const instruments = (await getCollection('locations'))
                   {mensualite ? `${mensualite} € / mois` : 'sur demande'}
                 </p>
               </div>
-            </div>
+            </a>
           );
         })}
       </div>

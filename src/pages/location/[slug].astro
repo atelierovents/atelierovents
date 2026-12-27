@@ -1,0 +1,69 @@
+---
+import Layout from '../../components/Layout.astro';
+import { getCollection, render } from 'astro:content';
+import { instrumentSlugs } from '../../lib/instrument-slug';
+import { site } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const instruments = await getCollection('locations');
+  const slugs = instrumentSlugs(instruments);
+  return instruments.map((instrument) => ({
+    params: { slug: slugs.get(instrument.id) },
+    props: { instrument },
+  }));
+}
+
+const { instrument } = Astro.props;
+const { title, mensualite, photo } = instrument.data;
+const { Content } = await render(instrument);
+
+const priceLabel = mensualite ? `${mensualite} € / mois` : 'sur demande';
+const metaDescription = `${title} à louer à l’Atelier Ô Vents, à Clairvaux-d’Aveyron — ${priceLabel}.`;
+---
+
+<Layout
+  title={title}
+  seoTitle={`${title} à louer — ${site.name}`}
+  description={metaDescription}
+>
+  <section class="mx-auto max-w-5xl px-4 py-12 lg:py-16">
+    <a href="/location" class="mb-6 inline-block text-sm text-gold-dark hover:underline">← Retour à la location</a>
+
+    <div class="grid gap-8 lg:grid-cols-2 lg:gap-12 lg:items-start">
+      <div class="lg:sticky lg:top-8">
+        {photo ? (
+          <img
+            src={photo}
+            alt={title}
+            loading="eager"
+            decoding="async"
+            class="block aspect-[3/4] w-full rounded-lg border border-stone-200 bg-white object-contain shadow-sm"
+          />
+        ) : (
+          <div class="flex aspect-[3/4] w-full items-center justify-center rounded-lg border border-stone-200 bg-brand-50">
+            <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" class="text-brand/25" aria-hidden="true">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+          </div>
+        )}
+      </div>
+
+      <div>
+        <h1 class="text-3xl font-medium text-brand mb-2">{title}</h1>
+        <p class="text-2xl font-semibold text-gold-dark mb-6">{priceLabel}</p>
+
+        {instrument.body?.trim() && (
+          <div class="prose mb-8">
+            <Content />
+          </div>
+        )}
+
+        <a href="/contact" class="inline-block bg-brand text-white px-6 py-3 rounded-lg hover:bg-brand-dark transition font-medium">
+          Nous contacter pour cet instrument
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

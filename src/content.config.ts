@@ -76,11 +76,6 @@ const locations = defineCollection({
     // Nom complet sur une ligne : « Clarinette Yamaha YCL-26II n°017593 ».
     title: z.string(),
     mensualite: z.number().optional(),
-    // Numéro de série : suivi interne de l’atelier, jamais rendu sur le site.
-    numero_serie: z.string().optional(),
-    // Montant du chèque de caution : conservé pour le suivi de l’atelier,
-    // jamais affiché sur le site public.
-    caution: z.number().optional(),
     disponible: z.boolean().optional(),
     photo: z.string().optional(),
   }),

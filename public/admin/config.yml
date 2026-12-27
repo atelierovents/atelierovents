@@ -263,14 +263,8 @@ collections:
       - label: "Instrument (nom, marque, référence)"
         name: "title"
         widget: "string"
-        hint: "Une seule ligne, sans le numéro de série : par exemple « Clarinette Yamaha YCL-26II »."
-      - label: "Numéro de série"
-        name: "numero_serie"
-        widget: "string"
-        required: false
-        hint: "Suivi de l’atelier : ce champ n’apparaît jamais sur le site public."
+        hint: "Une seule ligne : par exemple « Clarinette Yamaha YCL-26II »."
       - { label: "Mensualité (€)", name: "mensualite", widget: "number", required: false, hint: "Laisser vide affiche « sur demande »." }
-      - { label: "Caution — valeur de l’instrument (€)", name: "caution", widget: "number", required: false, hint: "Montant du chèque de caution, égal à la valeur de l’instrument. Conservé pour l’atelier : jamais affiché sur le site public." }
       - { label: "Photo", name: "photo", widget: "image", required: false }
       - label: "Disponible"
         name: "disponible"
@@ -278,3 +272,8 @@ collections:
         default: true
         required: false
         hint: "Décocher quand l’instrument est loué : il est masqué sur la page Location."
+      - label: "Description (qualités de l’instrument)"
+        name: "body"
+        widget: "markdown"
+        required: false
+        hint: "Affichée sur la page détaillée de l’instrument. Un paragraphe suffit."
