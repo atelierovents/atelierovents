@@ -25,7 +25,7 @@ const instruments = all.filter((instrument) => instrument.data.vendu !== true);
     ) : (
       <div class="grid md:grid-cols-2 gap-8">
         {instruments.map((instrument) => (
-          <a href={`/occasions/${slugs.get(instrument.id)}`} class="block bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
+          <a href={`/occasions/${slugs.get(instrument.id)}/`} class="block bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition">
             {instrument.data.photo ? (
               <img src={instrument.data.photo} alt={instrument.data.title} class="w-full aspect-[3/4] object-cover" />
             ) : (
@@ -62,7 +62,7 @@ const instruments = all.filter((instrument) => instrument.data.vendu !== true);
     <p class="max-w-xl text-lg leading-relaxed text-stone-600">
       Vous cherchez plutôt à louer ?
     </p>
-    <a href="/location" class="mt-8 inline-block rounded-lg bg-brand px-6 py-3 font-medium text-white transition hover:bg-brand-dark">
+    <a href="/location/" class="mt-8 inline-block rounded-lg bg-brand px-6 py-3 font-medium text-white transition hover:bg-brand-dark">
       Voir les instruments en location
     </a>
   </RentalBlock>

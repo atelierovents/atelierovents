@@ -15,7 +15,7 @@ sections:
     image: /images/uploads/accueil-atelier.webp
     imageAlt: Les outils de l’atelier
     linkLabel: Découvrir l’atelier
-    linkUrl: /atelier
+    linkUrl: /atelier/
   - heading: Instruments d’occasion
     text: Découvrez des instruments d’occasion fraîchement révisés et prêts à jouer.
       Venez essayer et trouver celui qui accompagnera vos prochaines aventures
@@ -23,12 +23,12 @@ sections:
     image: /images/uploads/accueil-occasions.webp
     imageAlt: Détail de la mécanique du saxhorn basse Courtois AC164
     linkLabel: Voir les instruments
-    linkUrl: /occasions
+    linkUrl: /occasions/
   - heading: Location d’instruments
     text: Un instrument pour l’année scolaire, un remplacement avant un concert, ou
       l’essai d’un modèle avant de l’acheter.
     linkLabel: Voir les instruments de location
-    linkUrl: /location
+    linkUrl: /location/
     image: /images/uploads/accueil-location.webp
     imageAlt: Flûte traversière dans son étui
 ---

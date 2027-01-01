@@ -62,7 +62,7 @@ collections:
                 name: "linkUrl"
                 widget: "string"
                 required: false
-                hint: "Un chemin interne, par exemple /atelier, /occasions ou /contact."
+                hint: "Un chemin interne avec une barre finale, par exemple /atelier/, /occasions/ ou /contact/."
       - name: "atelier"
         label: "Atelier"
         file: "src/content/pages/atelier.md"
